@@ -214,6 +214,7 @@
   .moment { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); color: var(--verb-on); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0, 0, 1); }
   .moment.on { opacity: 1; transform: none; }
   .hero-sub { margin-top: 22px; max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--hero-muted); }
+  .hero-note { margin-top: 14px; font-size: 14px; color: var(--hero-btn2-fg); opacity: 0.8; }
   .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .hero .btn--primary { background: var(--hero-btn-bg); color: var(--hero-btn-fg); }
   .hero .btn--ghost { border: 1px solid var(--hero-btn2-border); color: var(--hero-btn2-fg); font-weight: 500; }
@@ -273,6 +274,11 @@
   .tick { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--tint-fg); }
   .trust-item h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
   .trust-item p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+  .trial { margin-top: clamp(32px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 24px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+  .trial h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+  .trial p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .trial .btn { height: 48px; }
 
   .tiers { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
   .tier { padding: 32px 28px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
@@ -361,9 +367,10 @@
         </p>
         <p class="hero-sub rise d2">Pick the chat app your buyers use, and shoply replies to every DM in your shop's own voice, day and night. You stop checking your chats. When they're ready to buy, it takes the order and sends the payment link too.</p>
         <div class="hero-actions rise d3">
-          <a class="btn btn--primary" href="#" data-app-link="/signup">Sign up</a>
+          <a class="btn btn--primary" href="#" data-app-link="/signup">Start free for 45 days</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
         </div>
+        <p class="hero-note rise d3">Free for 45 days. Up to 15 orders and 100 buyer chats, whichever comes first.</p>
       </div>
     </div>
   </section>
@@ -477,8 +484,12 @@
     <div class="wrap pad">
       <p class="label">PRICING</p>
       <h2 class="h2" style="margin-top:14px;max-width:760px">Pay for the orders you close. Not the messages you get.</h2>
-      <p class="lead" style="margin-top:20px;max-width:600px">Plans are based on orders, and each one includes plenty of buyer chats, so a quiet week costs you nothing extra. No commission. Upgrade or downgrade any time.</p>
-      <div class="tiers">
+      <p class="lead" style="margin-top:20px;max-width:600px">Plans are based on orders, and each one includes plenty of buyer chats, so a quiet week costs you nothing extra. No commission. Upgrade or downgrade any time. Every shop starts with a 45-day free trial.</p>
+      <div class="trial" style="margin-top:clamp(32px,5vw,48px)">
+        <div><h3>Try it free for 45 days</h3><p>Up to 15 orders and 100 buyer chats, whichever comes first. Pick a plan when you are ready to keep going.</p></div>
+        <a class="btn btn--solid" href="#" data-app-link="/signup">Start free</a>
+      </div>
+      <div class="tiers" style="margin-top:20px">
         <div class="tier"><h3>Starter</h3><p class="price">GH₵400</p><p class="per">per month</p><p class="vol">Up to 40 orders a month</p><p class="tnote">200 buyer chats included. Good for getting started.</p></div>
         <div class="tier tier--lift"><h3>Growth</h3><p class="price">GH₵1,200</p><p class="per">per month</p><p class="vol">Up to 120 orders a month</p><p class="tnote">600 buyer chats included. About 30 orders a week.</p></div>
         <div class="tier"><h3>Pro</h3><p class="price">GH₵3,000</p><p class="per">per month</p><p class="vol">Up to 300 orders a month</p><p class="tnote">1,500 buyer chats included. About 70 orders a week. High-volume sellers.</p></div>
@@ -492,7 +503,7 @@
   <section class="section">
     <div class="wrap pad final">
       <h2>Let your shop <em>answer itself.</em></h2>
-      <a class="btn btn--solid" style="height:56px;padding:0 30px" href="#" data-app-link="/signup">Start answering every DM</a>
+      <div><a class="btn btn--solid" style="height:56px;padding:0 30px" href="#" data-app-link="/signup">Start free for 45 days</a><p style="margin-top:12px;font-size:14px;color:var(--muted)">Up to 15 orders and 100 buyer chats, whichever comes first.</p></div>
     </div>
   </section>
 
