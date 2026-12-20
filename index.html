@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>shoply: Every DM answered.</title>
-<meta name="description" content="shoply replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<title>Bowa: Every DM answered. Every order taken.</title>
+<meta name="description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%232F54A8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232457F5'/%3E%3Cpath d='M10 6h6.5a4.5 4.5 0 0 1 0 9H10z' fill='%23fff' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M10 15h8.5a5.5 5.5 0 0 1 0 11H10z' fill='%23FFB020' stroke='%23FFB020' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="shoply: Every DM answered.">
-<meta property="og:description" content="shoply replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<meta property="og:title" content="Bowa: Every DM answered. Every order taken.">
+<meta property="og:description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="shoply: Every DM answered.">
-<meta name="twitter:description" content="shoply replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<meta name="twitter:title" content="Bowa: Every DM answered. Every order taken.">
+<meta name="twitter:description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Outfit:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* ---------- tokens ----------
      Light is the default; dark follows the system unless the visitor picks one with the toggle
      (data-theme on <html>). The two dark blocks below are the same values: KEEP IN SYNC. */
   :root {
     color-scheme: light;
-    --accent: #2F54A8;
-    --accent-soft: rgba(47,84,168,0.12);
-    --accent-ink: #254283;
-    --accent-text: #2F54A8;
+    --accent: #2457F5;
+    --accent-soft: rgba(36,87,245,0.12);
+    --accent-ink: #1D47D1;
+    --accent-text: #2457F5;
 
     --bg: #FFFFFF;
     --fg: #18181B;
@@ -41,31 +41,31 @@
     --photo: #EFE7DC;
     --map: #EDEDEF;
     --road: #FFFFFF;
-    --tint: rgba(47,84,168,0.12);
-    --tint-fg: #254283;
+    --tint: rgba(36,87,245,0.12);
+    --tint-fg: #1D47D1;
     --growth: #F6F6F7;
     --btn-bg: #18181B;
     --btn-fg: #FFFFFF;
 
-    --hero-bg: #2F54A8;
+    --hero-bg: #2457F5;
     --hero-border: transparent;
     --hero-fg: #FFFFFF;
     --hero-muted: rgba(255,255,255,0.86);
-    --hero-em: #FFFFFF;
+    --hero-em: rgba(255,255,255,0.62);
     --verb-on: #FFFFFF;
     --hero-btn-bg: #FFFFFF;
     --hero-btn-fg: #18181B;
     --hero-btn2-border: rgba(255,255,255,0.45);
     --hero-btn2-fg: #FFFFFF;
-    --phone-fill: rgba(255,255,255,0.1);
-    --phone-border: rgba(255,255,255,0.26);
+    --phone-fill: rgba(255,255,255,0.12);
+    --phone-border: rgba(255,255,255,0.35);
     --notch: rgba(255,255,255,0.16);
     --evt-bg: #FFFFFF;
     --evt-border: transparent;
     --evt-title: #18181B;
     --evt-sub: #71717A;
-    --evt-icon-bg: rgba(47,84,168,0.12);
-    --evt-icon-fg: #254283;
+    --evt-icon-bg: rgba(36,87,245,0.12);
+    --evt-icon-fg: #1D47D1;
     --evt-shadow: 0 28px 50px -26px rgba(10,20,50,0.6);
   }
   html[data-theme='dark'] {
@@ -175,9 +175,9 @@
   .btn--solid { background: var(--btn-bg); color: var(--btn-fg); }
 
   /* ---------- nav ---------- */
-  .nav { display: flex; align-items: center; gap: 24px; height: 72px; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
-  .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-text); }
+  .nav { max-width: 1400px; margin: 0 auto; padding-inline: clamp(10px, 2vw, 20px); display: flex; align-items: center; gap: 24px; height: 72px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .brand-logo { display: block; flex: none; }
   .nav-spacer { flex: 1; }
   .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: var(--muted); }
   .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -196,23 +196,23 @@
 
   /* ---------- hero: one panel; a ghost phone rises out of its bottom edge ---------- */
   .hero-wrap { padding: 8px clamp(10px, 2vw, 20px) 0; }
-  .hero { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 48px; padding: 56px clamp(24px, 5vw, 72px) 0; background: var(--hero-bg); border: 1px solid var(--hero-border); border-radius: 32px; overflow: hidden; color: var(--hero-fg); }
-  .phone { flex: 0 1 440px; min-width: 0; height: 660px; position: relative; margin: 0 auto; overflow: hidden; }
-  .phone-frame { position: absolute; left: 14px; right: 14px; top: 0; height: 1100px; border-radius: 56px; background: var(--phone-fill); border: 1px solid var(--phone-border); }
-  .phone-notch { position: absolute; left: 50%; top: 22px; margin-left: -56px; width: 112px; height: 28px; border-radius: 999px; background: var(--notch); }
+  .hero { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0; padding: 0; background: var(--hero-bg); border: 1px solid var(--hero-border); border-radius: 32px; overflow: hidden; color: var(--hero-fg); }
+  .phone { order: 2; flex: 0 1 440px; min-width: 0; height: 660px; margin: 56px auto 0; position: relative; overflow: hidden; border-radius: 60px 60px 0 0; border: 1px solid var(--phone-border); border-bottom: 0; background: var(--phone-fill); }
+  .phone-notch { position: absolute; left: 50%; top: 18px; margin-left: -65px; width: 130px; height: 30px; border-radius: 999px; background: var(--notch); }
   .phone-stage { position: absolute; inset: 0; overflow: hidden; }
-  .evt { position: absolute; left: 0; right: 0; top: 50%; margin-top: -52px; opacity: 0; transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1), opacity 0.7s ease; will-change: transform, opacity; }
+  .evt { position: absolute; left: 10px; right: 10px; top: 50%; margin-top: -148px; opacity: 0; transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1), opacity 0.7s ease; will-change: transform, opacity; }
   .evt:last-child { opacity: 1; }
   .evt-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: var(--evt-bg); border: 1px solid var(--evt-border); border-radius: 22px; box-shadow: var(--evt-shadow); }
   .evt-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--evt-icon-bg); color: var(--evt-icon-fg); }
   .evt-title { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--evt-title); }
   .evt-sub { margin-top: 3px; font-size: 15px; color: var(--evt-sub); }
-  .hero-copy { flex: 1 1 460px; min-width: 0; align-self: center; padding-bottom: 56px; }
-  .hero h1 { font-size: clamp(46px, 7vw, 84px); line-height: 0.98; font-weight: 600; letter-spacing: -0.05em; }
+  .hero-copy { order: 1; flex: 1 1 460px; min-width: 0; align-self: center; padding: 72px 40px 72px clamp(24px, 4vw, 52px); }
+  .hero h1 { font-size: clamp(42px, 6vw, 72px); line-height: 0.98; font-weight: 600; letter-spacing: -0.05em; }
   .hero h1 em { font-style: normal; color: var(--hero-em); }
   .moments { margin-top: 20px; display: grid; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.025em; }
   .moment { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); color: var(--verb-on); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0, 0, 1); }
   .moment.on { opacity: 1; transform: none; }
+  .moment.out { transform: translateY(-10px); }
   .hero-sub { margin-top: 22px; max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--hero-muted); }
   .hero-note { margin-top: 14px; font-size: 14px; color: var(--hero-btn2-fg); opacity: 0.8; }
   .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -296,15 +296,16 @@
   .footer { border-top: 1px solid var(--line); }
   .footer-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 84px; padding-block: 12px; font-size: 14px; color: var(--faint); }
   .footer-in .brand { font-size: 20px; color: var(--fg); }
-  .footer-in .brand-dot { width: 12px; height: 12px; }
+  .footer-in .brand-logo { width: 22px; height: 22px; }
   .footer-in .grow { flex: 1 1 200px; }
   .footer-in a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-in a:not(.brand):hover { color: var(--fg); }
 
   /* ---------- small screens ---------- */
   @media (max-width: 899px) {
-    .hero-copy { order: -1; padding-bottom: 8px; }
+    .hero-copy { padding: 48px 24px 8px; }
     .phone { height: 560px; }
+    .evt { margin-top: -118px; }
   }
   @media (max-width: 720px) {
     .nav { gap: 16px; }
@@ -327,8 +328,8 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#" aria-label="shoply home"><span class="brand-dot" aria-hidden="true"></span>shoply</a>
+  <div class="nav">
+    <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
     <span class="nav-spacer"></span>
     <nav class="nav-links" aria-label="Main">
       <a class="hide-sm" href="#how">How it works</a>
@@ -349,7 +350,6 @@
   <section class="hero-wrap">
     <div class="hero">
       <div class="phone" aria-hidden="true">
-        <div class="phone-frame"></div>
         <div class="phone-notch"></div>
         <div class="phone-stage" id="stage">
           <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3V6a1 1 0 0 1 1-1z"/></svg></span><div><p class="evt-title">Question answered</p><p class="evt-sub">Replied in 4 seconds · 2:14am</p></div></div></div>
@@ -361,11 +361,11 @@
       </div>
 
       <div class="hero-copy">
-        <h1 class="rise">Every DM <em>answered.</em></h1>
+        <h1 class="rise">Every DM answered.<br><em>Every order taken.</em></h1>
         <p class="moments rise d1" id="moments">
           <span class="moment on">At 2am.</span><span class="moment">During lunch.</span><span class="moment">While you're with a customer.</span><span class="moment">While you sleep.</span>
         </p>
-        <p class="hero-sub rise d2">Pick the chat app your buyers use, and shoply replies to every DM in your shop's own voice, day and night. You stop checking your chats. When they're ready to buy, it takes the order and sends the payment link too.</p>
+        <p class="hero-sub rise d2">Pick the chat app your buyers use, and Bowa replies to every DM in your shop's own voice, day and night. You stop checking your chats. When they're ready to buy, it takes the order and sends the payment link too.</p>
         <div class="hero-actions rise d3">
           <a class="btn btn--primary" href="#" data-app-link="/signup">Start free for 45 days</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
@@ -511,8 +511,9 @@
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <a class="brand" href="#" aria-label="shoply home"><span class="brand-dot" aria-hidden="true"></span>shoply</a>
-    <span class="grow">shoply is a product of Ariko.</span>
+    <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
+    <span>© 2026</span>
+    <span class="grow"></span>
     <a href="#">Instagram</a>
     <a href="#">Contact</a>
   </div>
@@ -560,20 +561,38 @@
       var s;
       if (off === 0) s = [0, 1, 1];
       else if (off === n - 1) s = [-112, 0.94, 0.6];
-      else if (off === n - 2) s = [-208, 0.88, 0.28];
-      else if (off === 1) s = [112, 0.96, 0];
-      else s = [220, 0.9, 0];
+      else if (off === 1) s = [112, 0.94, 0.6];
+      else if (off === 2) s = [208, 0.88, 0.28];
+      else s = [-208, 0.88, 0];
       return [s[0] * f, s[1], s[2]];
     }
     if (compact.addEventListener) compact.addEventListener('change', function () { render(); });
     function render() {
       var cur = k % n;
       cards.forEach(function (el, i) {
-        var s = slot((i - cur + n) % n);
-        el.style.transform = 'translateY(' + s[0] + 'px) scale(' + s[1] + ')';
+        var off = (i - cur + n) % n;
+        var s = slot(off);
+        // The card that has just left the top jumps unseen to the bottom of the stack instead of sweeping across the phone.
+        var wrap = el._off === n - 2 && off === 2;
+        el._off = off;
+        if (wrap) {
+          // Reposition unseen (opacity 0, no transition), then let it fade in at the bottom.
+          el.style.transition = 'none';
+          el.style.opacity = 0;
+          el.style.transform = 'translateY(' + s[0] + 'px) scale(' + s[1] + ')';
+          void el.offsetHeight;
+          el.style.transition = '';
+        } else {
+          el.style.transform = 'translateY(' + s[0] + 'px) scale(' + s[1] + ')';
+        }
         el.style.opacity = s[2];
       });
-      moments.forEach(function (el, i) { el.classList.toggle('on', i === k % moments.length); });
+      var m = k % moments.length;
+      moments.forEach(function (el, i) {
+        // The line that just left slides up (like the cards); the rest wait below.
+        el.classList.toggle('out', i !== m && el.classList.contains('on'));
+        el.classList.toggle('on', i === m);
+      });
     }
     render();
     if (reduce) return;
