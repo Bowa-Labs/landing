@@ -520,9 +520,13 @@
 </footer>
 
 <script>
-  // Where the seller app lives. Local dev default; set this to the deployed app's URL before launch.
+  // Where the seller app lives, picked from the address this page is served on, so the staging and
+  // main branches carry the same file. Only the live domain points at prod; anything else
+  // (staging, Vercel previews) points at the staging app.
   // Every <a data-app-link="/path"> on the page points at APP_URL + path.
-  var APP_URL = 'https://shoply-dashboard.vercel.app';
+  var APP_URL = /^(www\.)?use-bowa\.com$/.test(location.hostname) ? 'https://app.use-bowa.com'
+    : /^(localhost|127\.0\.0\.1)?$/.test(location.hostname) ? 'http://localhost:3001'
+    : 'https://staging-app.use-bowa.com';
   document.querySelectorAll('[data-app-link]').forEach(function (a) { a.href = APP_URL + a.getAttribute('data-app-link'); });
 
   // Theme. For now the page is always light and the toggle is hidden. To bring dark mode back: set
