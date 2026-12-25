@@ -1,0 +1,31 @@
+/* Shared by privacy.html and terms.html */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; color: #18181B; font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #2457F5; }
+.mono { font-family: 'Geist Mono', ui-monospace, Menlo, monospace; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 20px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 72px; font-size: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.04em; }
+.bar > a, .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.label { margin: 40px 0 0; font-size: 13px; color: #2457F5; }
+h1 { margin: 16px 0 12px; font-size: clamp(38px, 6vw, 56px); line-height: 1; font-weight: 600; letter-spacing: -0.05em; }
+.updated { margin: 0; font-size: 14px; color: #71717A; }
+.intro { max-width: 720px; margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #52525B; }
+.draft { margin: 28px 0 0; padding: 14px 18px; background: #FFF7E0; border: 1px solid #F5D98A; border-radius: 12px; font-size: 14px; line-height: 1.55; color: #5C4400; }
+.cols { display: grid; grid-template-columns: 240px minmax(0, 760px); gap: 56px; align-items: start; margin-top: 16px; }
+.toc { padding-top: 40px; font-size: 14px; color: #52525B; }
+.toc a { display: block; padding: 6px 0; }
+section { padding-top: 40px; font-size: 16px; line-height: 1.65; color: #3F3F46; overflow-wrap: break-word; }
+h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; color: #18181B; }
+h2 span { margin-right: 10px; font-size: 13px; font-weight: 400; color: #2457F5; }
+section p { margin: 0 0 14px; }
+section ul { margin: 0 0 14px; padding-left: 20px; }
+section li { margin-bottom: 6px; }
+footer { margin-top: 72px; border-top: 1px solid #E4E4E7; font-size: 13px; color: #71717A; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (max-width: 720px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
