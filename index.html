@@ -293,13 +293,46 @@
   .final h2 { max-width: 860px; font-size: clamp(48px, 8.5vw, 104px); line-height: 0.95; font-weight: 600; letter-spacing: -0.06em; }
   .final h2 em { font-style: normal; color: var(--accent-text); }
 
-  .footer { border-top: 1px solid var(--line); }
-  .footer-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 84px; padding-block: 12px; font-size: 14px; color: var(--faint); }
-  .footer-in .brand { font-size: 20px; color: var(--fg); }
-  .footer-in .brand-logo { width: 22px; height: 22px; }
-  .footer-in .grow { flex: 1 1 200px; }
-  .footer-in a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; }
-  .footer-in a:not(.brand):hover { color: var(--fg); }
+  /* ---------- get started, trust strip, questions ---------- */
+  .kicker { font-size: 13px; letter-spacing: 1.5px; color: var(--muted); }
+  .head2 { font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+  .kicker + .head2 { margin-top: 14px; }
+  .head2 em { display: block; font-style: normal; color: var(--accent-text); }
+
+  .start { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .start li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; background: var(--panel); border-radius: 20px; }
+  .start-num { font-size: 14px; color: var(--accent-text); }
+  .start h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .start p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .start-tag { padding: 6px 14px; border-radius: 16px 16px 16px 4px; background: #FFB020; color: #18181B; font-size: 15px; font-weight: 600; }
+
+  .facts { margin-top: 96px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 28px 40px; border-block: 1px solid var(--line); }
+  .facts li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
+  .facts svg { flex: none; color: var(--accent-text); }
+
+  .faq { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 80px; }
+  .faq-intro p:last-child { margin-top: 16px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .faq-intro a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; font-size: 20px; font-weight: 600; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; flex: none; color: var(--accent-text); }
+  .faq details[open] summary { padding-bottom: 12px; }
+  .faq details[open] summary::after { content: '\2013'; }
+  .faq details p { max-width: 680px; padding-bottom: 24px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+  .footer { background: #18181B; color: #FFFFFF; padding: 72px 0 40px; }
+  .footer-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .footer .brand { gap: 12px; font-size: 26px; font-weight: 700; }
+  .footer-tag { margin-top: 18px; font-size: 18px; line-height: 1.4; }
+  .footer-tag em { display: block; font-style: normal; color: #8FA9FF; }
+  .footer-col h2 { margin: 0 0 4px; font-size: 12px; font-weight: 400; letter-spacing: 1.2px; color: #A1A1AA; }
+  .footer-col { display: flex; flex-direction: column; align-items: flex-start; font-size: 15px; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 36px; }
+  .footer a:hover { color: #8FA9FF; }
+  .footer a:focus-visible { outline-color: #8FA9FF; }
+  .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #3F3F46; font-size: 13px; color: #A1A1AA; }
 
   /* ---------- small screens ---------- */
   @media (max-width: 899px) {
@@ -307,7 +340,15 @@
     .phone { height: 560px; }
     .evt { margin-top: -118px; }
   }
+  @media (max-width: 899px) {
+    .start, .faq { grid-template-columns: minmax(0, 1fr); }
+    .faq { gap: 40px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
+  }
   @media (max-width: 720px) {
+    .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-top > :first-child { grid-column: 1 / -1; }
+    .footer-col a { min-height: 44px; }
     .nav { gap: 16px; }
     .nav-links .hide-sm { display: none; }
     .nav-links { gap: 18px; }
@@ -316,6 +357,9 @@
     .step-num { flex-basis: 100%; padding-top: 0; }
     .vis { padding: 18px; }
     .price { font-size: 44px; }
+    .start li { padding: 24px; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 64px; }
+    .faq summary { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -469,13 +513,32 @@
       <div class="trust">
         <h2>Nothing new for your buyers to learn.</h2>
         <div class="trust-grid">
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Lives on WhatsApp and Telegram</h3><p>Where your buyers already are. Keep sending them there from Instagram. No new app to download.</p></div></div>
+          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Lives on WhatsApp and Telegram</h3><p>Where your buyers already are. No new app to download.</p></div></div>
           <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>It sounds like you</h3><p>Same shop name, same tone. Buyers just get a quick, friendly answer.</p></div></div>
           <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Buyers pay securely</h3><p>By card or mobile money.</p></div></div>
           <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>You're never locked out</h3><p>Step into any chat yourself, any time. You're always in control.</p></div></div>
           <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Its own number on WhatsApp</h3><p>The assistant needs a number just for it. Your orders get their own, so your personal WhatsApp stays yours.</p></div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Get started, with the trust strip under it -->
+  <section class="section" id="start">
+    <div class="wrap pad">
+      <p class="kicker mono">GET STARTED</p>
+      <h2 class="head2">Live in about 10 minutes. <em>No tech skills needed.</em></h2>
+      <ol class="start">
+        <li><span class="start-num mono" aria-hidden="true">01</span><h3>Connect your chat app</h3><p>WhatsApp or Telegram, whichever your buyers message you on.</p></li>
+        <li><span class="start-num mono" aria-hidden="true">02</span><h3>Add your products</h3><p>Photos, prices, sizes and how much you have in stock. Bowa answers from this.</p></li>
+        <li><span class="start-num mono" aria-hidden="true">03</span><h3>Share your link</h3><p>Put it in your WhatsApp status and anywhere your buyers find you.</p><span class="start-tag">Orders come in</span></li>
+      </ol>
+      <ul class="facts">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments by Paystack</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Your buyers' data stays yours</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>No commission on sales</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/></svg>Built in Accra</li>
+      </ul>
     </div>
   </section>
 
@@ -499,6 +562,43 @@
     </div>
   </section>
 
+  <!-- Questions -->
+  <section class="section" id="faq">
+    <div class="wrap pad faq">
+      <div class="faq-intro">
+        <p class="kicker mono">QUESTIONS</p>
+        <h2 class="head2">Before you <em>sign up.</em></h2>
+        <p>Something else? <a href="mailto:bowa.support@gmail.com">Message us</a> and a person will reply.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>Do I need a new WhatsApp number?</summary>
+          <p>On WhatsApp, yes. The assistant needs a number just for it, so your orders get their own and your personal WhatsApp stays yours.</p>
+        </details>
+        <details open>
+          <summary>What happens when my free trial ends?</summary>
+          <p>The trial lasts 45 days, or until your first 15 orders or 100 buyer chats, whichever comes first. Then pick a plan to keep going. We'll remind you before it ends, and nothing is charged without you choosing.</p>
+        </details>
+        <details open>
+          <summary>Can I cancel or change plans?</summary>
+          <p>Yes. Upgrade, downgrade or stop any time. There's no contract and no commission on your sales.</p>
+        </details>
+        <details open>
+          <summary>What if it gets something wrong?</summary>
+          <p>If Bowa isn't sure, it asks you before it answers. You can step into any chat yourself, any time, and it only quotes the prices and stock you've set.</p>
+        </details>
+        <details open>
+          <summary>Will my buyers know they're talking to Bowa?</summary>
+          <p>Yes, briefly. Bowa replies in your shop's name and tone, and buyers can ask to speak to you at any time.</p>
+        </details>
+        <details open>
+          <summary>Does it understand Pidgin?</summary>
+          <p>Yes. It reads mixed English and Pidgin the way buyers really type, typos and all.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Final call -->
   <section class="section">
     <div class="wrap pad final">
@@ -510,12 +610,33 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-in">
-    <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
-    <span>© 2026</span>
-    <span class="grow"></span>
-    <a href="#">Instagram</a>
-    <a href="#">Contact</a>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
+        <p class="footer-tag">Every DM answered. <em>Every order taken.</em></p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footProduct">
+        <h2 class="mono" id="footProduct">PRODUCT</h2>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Questions</a>
+        <a href="#" data-app-link="/login">Log in</a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footCompany">
+        <h2 class="mono" id="footCompany">COMPANY</h2>
+        <a href="mailto:bowa.support@gmail.com">Contact</a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footLegal">
+        <h2 class="mono" id="footLegal">LEGAL</h2>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Bowa Technologies · Accra, Ghana</span>
+      <a href="mailto:bowa.support@gmail.com">bowa.support@gmail.com</a>
+    </div>
   </div>
 </footer>
 
