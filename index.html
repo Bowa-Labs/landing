@@ -127,7 +127,7 @@ footer h2{font-size:64px;max-width:760px}
 footer p{font-size:19px;color:#dbe4ff;max-width:480px;margin:22px 0 30px}
 footer .fmean{position:relative;z-index:2;margin-top:90px;border-top:1px solid rgba(255,255,255,.25);padding-top:26px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px}footer .fmean b{font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#cbd8ff}footer .fmean p{margin:0;font-size:20px;max-width:560px;color:#fff}@container (max-width:760px){footer .fmean{grid-template-columns:1fr;gap:12px;margin-top:60px}footer .fmean p{font-size:17px}}
 footer .bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;margin-top:50px;font-size:14px;color:#cbd8ff;flex-wrap:wrap;gap:14px}
-footer .btn.white{background:#FFB020;color:#18181B}footer .bot .lchip{background:#fff;border-radius:14px;padding:8px 14px;display:inline-flex}footer .bot img{height:26px}
+footer .btn.white{background:#FFB020;color:#18181B}footer .bot .lchip{display:inline-flex}footer .bot img{height:34px}
 footer .bot .l{display:flex;gap:26px}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -291,22 +291,19 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
 .toast2 span{width:20px;height:20px;border-radius:50%;background:#0f8a4b;display:grid;place-items:center;font-weight:700;font-size:12px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-.pricehead{padding:90px 56px 40px}
-.pricehead .body{font-size:18px;color:#52525b;margin:22px 0 0;max-width:600px}
-.trialbar{margin:0 56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:20px}
-.trialbar h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.trialbar p{margin-top:4px;font-size:15px;color:var(--ink2)}
-.plans{margin:20px 56px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.plan{padding:32px 26px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
-.plan.lift{background:var(--mist)}
-.plan h3{font-size:15px;font-weight:600;color:var(--ink2)}
-.plan .amt{margin-top:14px;font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-.plan .per{font-size:14px;color:var(--ink2)}
-.plan .vol{margin-top:22px;font-size:15px;font-weight:500}
-.plan .tnote{font-size:14px;line-height:1.5;color:var(--ink2)}
-.pricefoot{margin:26px 56px 90px;max-width:640px;font-size:15px;color:var(--ink2)}
-@container (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
-@container (max-width:760px){.pricehead{padding:56px 20px 28px}.trialbar{margin:0 20px}.plans{margin:16px 20px 0;grid-template-columns:1fr}.pricefoot{margin:22px 20px 56px}}
+.pphead{padding:90px 56px 10px;text-align:center}.pphead h1{margin-left:auto;margin-right:auto;text-align:center;font-size:clamp(40px,5vw,64px);letter-spacing:-.035em;line-height:1.05;font-weight:600;margin-top:14px;max-width:none}.pphead .hb{color:var(--ink2)}
+.ppsub{font-size:18px;color:#52525b;max-width:640px;margin:22px auto 0}
+.plans{padding:56px 56px 20px}.plhead{display:none}
+.plgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{border:1px solid var(--line);background:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan .pn{font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.plan .pp{font-size:15px;color:var(--ink2);margin-top:14px}.plan .pp span{font-size:40px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.plan ul{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:9px;font-size:15px;color:#3f3f46;flex:1}
+.plan li:before{content:"";display:inline-block;width:6px;height:6px;background:var(--cobalt);border-radius:50%;margin-right:10px;vertical-align:middle}
+.plan .btn{justify-content:center}
+#pilot{border-top:0;margin-top:40px}#pilot.price{border-top:1px solid var(--line)}
+@container (max-width:1100px){.plgrid{grid-template-columns:repeat(2,1fr)}}
+@container (max-width:760px){.pphead{padding:48px 20px 0}.pphead h1{font-size:40px}.plans{padding:36px 20px 10px}.plgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -314,7 +311,7 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
 
 <nav class="nav">
   <a href="#" aria-label="Bowa home"><img src="assets/bowa-wordmark.png" alt="Bowa"></a>
-  <div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#" data-app-link="/login">Log in</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="pricing.html">Pricing</a><a href="#faq">Questions</a><a href="#" data-app-link="/login">Log in</a></div>
   <a class="btn sm" href="#" data-app-link="/signup">Sign up</a>
 </nav>
 
@@ -383,26 +380,7 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
     <div class="step reveal"><div class="num">02</div><h3>Connect your chats</h3><p>Link your WhatsApp or Telegram, the one your customers already message.</p></div>
     <div class="step reveal"><div class="num">03</div><h3>Add your products</h3><p>Add what you sell and your prices. Bowa starts answering and taking orders.</p></div>
   </div>
-  <div class="startcta reveal"><a class="btn" href="#" data-app-link="/signup">Sign up →</a></div>
-</section>
-
-<section class="sec" id="pricing">
-  <div class="pricehead reveal">
-    <div class="eyebrow">Pricing</div>
-    <h2>Priced by orders. Not by messages.</h2>
-    <p class="body">Plans are based on orders, and each one includes plenty of buyer chats, so a quiet week costs you nothing extra. No commission. Upgrade or downgrade any time.</p>
-  </div>
-  <div class="trialbar reveal">
-    <div><h3>Try it free for 30 days</h3><p>Up to 15 orders and 100 buyer chats, whichever comes first. Pick a plan when you are ready to keep going.</p></div>
-    <a class="btn" href="#" data-app-link="/signup">Start free</a>
-  </div>
-  <div class="plans reveal">
-    <div class="plan"><h3>Starter</h3><p class="amt">GH₵400</p><p class="per">per month</p><p class="vol">Up to 40 orders a month</p><p class="tnote">200 buyer chats included. Good for getting started.</p></div>
-    <div class="plan lift"><h3>Growth</h3><p class="amt">GH₵1,200</p><p class="per">per month</p><p class="vol">Up to 120 orders a month</p><p class="tnote">600 buyer chats included. About 30 orders a week.</p></div>
-    <div class="plan"><h3>Pro</h3><p class="amt">GH₵3,000</p><p class="per">per month</p><p class="vol">Up to 300 orders a month</p><p class="tnote">1,500 buyer chats included. About 70 orders a week. High-volume sellers.</p></div>
-    <div class="plan"><h3>Scale</h3><p class="amt">GH₵5,700</p><p class="per">per month</p><p class="vol">Up to 600 orders a month</p><p class="tnote">2,800 buyer chats included. Multi-staff operations.</p></div>
-  </div>
-  <p class="pricefoot reveal">A buyer chat is one buyer's conversation with your shop. If you go over your plan, you pay only for the extra: extra orders at GH₵12 each and extra buyer chats at GH₵2.50 each. WhatsApp message fees are already covered in your plan.</p>
+  <div class="startcta reveal" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap"><a class="btn" href="#" data-app-link="/signup">Sign up →</a><a class="quiet" href="pricing.html">See pricing →</a></div>
 </section>
 
 <section class="faq" id="faq">
@@ -412,7 +390,7 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
     <details><summary>Do I need a new WhatsApp number?</summary><p>On WhatsApp, yes. Bowa needs a number just for it, so your orders get their own and your personal WhatsApp stays yours.</p></details>
     <details><summary>What if Bowa does not know the answer?</summary><p>It does not guess. It flags the chat as needing you, and you reply when you are ready.</p></details>
     <details><summary>How do I get paid?</summary><p>Customers tap Pay now and pay with Mobile Money or card. Paid orders show up in your Bowa app.</p></details>
-    <details><summary>What happens when my free trial ends?</summary><p>The trial lasts 30 days, or until your first 15 orders or 100 buyer chats, whichever comes first. Then pick a plan to keep going. We will remind you before it ends, and nothing is charged without you choosing.</p></details>
+    <details><summary>What happens when my free trial ends?</summary><p>The trial lasts 30 days. Then pick a plan to keep going. We will remind you before it ends, and nothing is charged without you choosing.</p></details>
     <details><summary>Can I cancel or change plans?</summary><p>Yes. Upgrade, downgrade or stop any time. There is no contract and no commission on your sales.</p></details>
     <details><summary>Does it understand Pidgin?</summary><p>Yes. It reads mixed English and Pidgin the way buyers really type, typos and all.</p></details>
   </div>
@@ -426,7 +404,7 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
     <a class="btn white" href="#" data-app-link="/signup">Sign up →</a>
   </div>
   <div class="fmean reveal"><b>Bowa</b><p>“Boa” means “to help” in Twi. Bowa is that help, for every seller busy selling.</p></div>
-  <div class="bot"><span class="lchip"><img src="assets/bowa-wordmark.png" alt="Bowa"></span><div class="l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:bowa.support@gmail.com">Contact</a></div><div>© 2026 Bowa · Accra, Ghana</div></div>
+  <div class="bot"><span class="lchip"><img src="assets/bowa-wordmark-white.png" alt="Bowa"></span><div class="l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:bowa.support@gmail.com">Contact</a></div><div>© 2026 Bowa · Accra, Ghana</div></div>
 </footer>
 
 </div></div></div>
