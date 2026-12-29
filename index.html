@@ -1,741 +1,554 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bowa: Every DM answered. Every order taken.</title>
-<meta name="description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<title>Bowa: Busy is good. Buried is not.</title>
+<meta name="description" content="Bowa answers your customers on WhatsApp and Telegram, takes each order and collects the payment, so your sales are not limited by how many chats you can handle.">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232457F5'/%3E%3Cpath d='M10 6h6.5a4.5 4.5 0 0 1 0 9H10z' fill='%23fff' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M10 15h8.5a5.5 5.5 0 0 1 0 11H10z' fill='%23FFB020' stroke='%23FFB020' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bowa: Every DM answered. Every order taken.">
-<meta property="og:description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<meta property="og:title" content="Bowa: Busy is good. Buried is not.">
+<meta property="og:description" content="Bowa answers your customers on WhatsApp and Telegram, takes each order and collects the payment, so your sales are not limited by how many chats you can handle.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bowa: Every DM answered. Every order taken.">
-<meta name="twitter:description" content="Bowa replies to every DM for your shop on WhatsApp and Telegram, so no buyer is left waiting and you can stop checking your chats. When they're ready, it takes the order and sends a payment link.">
+<meta name="twitter:title" content="Bowa: Busy is good. Buried is not.">
+<meta name="twitter:description" content="Bowa answers your customers on WhatsApp and Telegram, takes each order and collects the payment, so your sales are not limited by how many chats you can handle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* ---------- tokens ----------
-     Light is the default; dark follows the system unless the visitor picks one with the toggle
-     (data-theme on <html>). The two dark blocks below are the same values: KEEP IN SYNC. */
-  :root {
-    color-scheme: light;
-    --accent: #2457F5;
-    --accent-soft: rgba(36,87,245,0.12);
-    --accent-ink: #1D47D1;
-    --accent-text: #2457F5;
+:root{--cobalt:#2457F5;--mist:#E6ECFE;--bg:#FBFBFC;--z100:#F4F4F5;--ink:#18181B;--ink2:#71717A;--line:#E4E4E7;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#FBFBFC;font-family:Geist,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{padding:0;display:flex;justify-content:center}
+.frame{container-type:inline-size;width:100%;max-width:1440px;background:var(--bg);overflow:hidden}
 
-    --bg: #FFFFFF;
-    --fg: #18181B;
-    --muted: #52525B;
-    --soft: #3F3F46;
-    --faint: #71717A;
-    --line: #E4E4E7;
-    --panel: #F6F6F7;
-    --panel-border: transparent;
-    --card: #FFFFFF;
-    --card-head: #F4F4F5;
-    --buyer: #FFFFFF;
-    --photo: #EFE7DC;
-    --map: #EDEDEF;
-    --road: #FFFFFF;
-    --tint: rgba(36,87,245,0.12);
-    --tint-fg: #1D47D1;
-    --growth: #F6F6F7;
-    --btn-bg: #18181B;
-    --btn-fg: #FFFFFF;
+/* ---- landing ---- */
+.lp{position:relative;font-size:16px;line-height:1.5}
+.wrap{padding:0 56px}
+a{color:inherit;text-decoration:none}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 56px;position:relative;z-index:5}
+.nav img{height:34px;display:block}
+.nav .links{display:flex;gap:34px;font-size:14.5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--cobalt);color:#fff;font-weight:500;font-size:15px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.white{background:#fff;color:var(--cobalt)}
+.quiet{font-size:15px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:1px}
+.quiet:hover{color:var(--ink)}
+.hl{color:var(--cobalt)}
+.eyebrow{font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px}
 
-    --hero-bg: #2457F5;
-    --hero-border: transparent;
-    --hero-fg: #FFFFFF;
-    --hero-muted: rgba(255,255,255,0.86);
-    --hero-em: rgba(255,255,255,0.62);
-    --verb-on: #FFFFFF;
-    --hero-btn-bg: #FFFFFF;
-    --hero-btn-fg: #18181B;
-    --hero-btn2-border: rgba(255,255,255,0.45);
-    --hero-btn2-fg: #FFFFFF;
-    --phone-fill: rgba(255,255,255,0.12);
-    --phone-border: rgba(255,255,255,0.35);
-    --notch: rgba(255,255,255,0.16);
-    --evt-bg: #FFFFFF;
-    --evt-border: transparent;
-    --evt-title: #18181B;
-    --evt-sub: #71717A;
-    --evt-icon-bg: rgba(36,87,245,0.12);
-    --evt-icon-fg: #1D47D1;
-    --evt-shadow: 0 28px 50px -26px rgba(10,20,50,0.6);
-  }
-  html[data-theme='dark'] {
-    color-scheme: dark;
-    --accent-text: #A1B2D8;
-    --bg: #0E0E10;
-    --fg: #FAFAFA;
-    --muted: #A1A1AA;
-    --soft: #D4D4D8;
-    --faint: #A1A1AA;
-    --line: rgba(255,255,255,0.1);
-    --panel: #161618;
-    --panel-border: rgba(255,255,255,0.1);
-    --card: #242428;
-    --card-head: #2C2C31;
-    --buyer: #2C2C31;
-    --photo: #3A342C;
-    --map: #1B1B1E;
-    --road: #303036;
-    --tint: rgba(109,135,194,0.2);
-    --tint-fg: #A1B2D8;
-    --growth: #151517;
-    --btn-bg: #FAFAFA;
-    --btn-fg: #18181B;
-    --hero-bg: #161618;
-    --hero-border: rgba(255,255,255,0.1);
-    --hero-fg: #FAFAFA;
-    --hero-muted: #A1A1AA;
-    --hero-em: #A1B2D8;
-    --verb-on: #FAFAFA;
-    --hero-btn-bg: #FAFAFA;
-    --hero-btn-fg: #18181B;
-    --hero-btn2-border: rgba(255,255,255,0.22);
-    --hero-btn2-fg: #FAFAFA;
-    --phone-fill: rgba(255,255,255,0.04);
-    --phone-border: rgba(255,255,255,0.16);
-    --notch: rgba(255,255,255,0.08);
-    --evt-bg: #242428;
-    --evt-border: rgba(255,255,255,0.1);
-    --evt-title: #FAFAFA;
-    --evt-sub: #A1A1AA;
-    --evt-icon-bg: rgba(109,135,194,0.2);
-    --evt-icon-fg: #A1B2D8;
-    --evt-shadow: 0 28px 50px -26px rgba(0,0,0,0.8);
-  }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-theme='light']) {
-      color-scheme: dark;
-      --accent-text: #A1B2D8;
-      --bg: #0E0E10;
-      --fg: #FAFAFA;
-      --muted: #A1A1AA;
-      --soft: #D4D4D8;
-      --faint: #A1A1AA;
-      --line: rgba(255,255,255,0.1);
-      --panel: #161618;
-      --panel-border: rgba(255,255,255,0.1);
-      --card: #242428;
-      --card-head: #2C2C31;
-      --buyer: #2C2C31;
-      --photo: #3A342C;
-      --map: #1B1B1E;
-      --road: #303036;
-      --tint: rgba(109,135,194,0.2);
-      --tint-fg: #A1B2D8;
-      --growth: #151517;
-      --btn-bg: #FAFAFA;
-      --btn-fg: #18181B;
-      --hero-bg: #161618;
-      --hero-border: rgba(255,255,255,0.1);
-      --hero-fg: #FAFAFA;
-      --hero-muted: #A1A1AA;
-      --hero-em: #A1B2D8;
-      --verb-on: #FAFAFA;
-      --hero-btn-bg: #FAFAFA;
-      --hero-btn-fg: #18181B;
-      --hero-btn2-border: rgba(255,255,255,0.22);
-      --hero-btn2-fg: #FAFAFA;
-      --phone-fill: rgba(255,255,255,0.04);
-      --phone-border: rgba(255,255,255,0.16);
-      --notch: rgba(255,255,255,0.08);
-      --evt-bg: #242428;
-      --evt-border: rgba(255,255,255,0.1);
-      --evt-title: #FAFAFA;
-      --evt-sub: #A1A1AA;
-      --evt-icon-bg: rgba(109,135,194,0.2);
-      --evt-icon-fg: #A1B2D8;
-      --evt-shadow: 0 28px 50px -26px rgba(0,0,0,0.8);
-    }
-  }
+.hero{position:relative;padding:90px 56px 120px;display:block}
+.hero canvas.cloud{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .copy{position:relative;z-index:2}
+h1{max-width:1000px;font-size:92px;line-height:1.0;letter-spacing:-.04em;font-weight:600}
+.hero p.lead b{color:var(--ink);font-weight:500}.hero p.lead{font-size:21px;color:#52525b;max-width:600px;margin:26px 0 32px;line-height:1.5}
+.hero .ctas{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .vis{position:relative;z-index:2;display:flex;justify-content:center}
 
-  /* ---------- base ---------- */
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
-  h1, h2, h3, p, ol, ul { margin: 0; }
-  ol, ul { padding: 0; list-style: none; }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 32px); }
-  .skip { position: absolute; left: 12px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--btn-bg); color: var(--btn-fg); font-size: 14px; font-weight: 600; }
-  .skip:focus { top: 12px; }
-  .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* phone / chat mockup */
+.phone-m{width:318px;background:#fff;border-radius:34px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(36,87,245,.18),0 4px 14px rgba(0,0,0,.06);overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
+.av{width:34px;height:34px;border-radius:50%;background:var(--z100);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--ink2)}
+.ph-head .n{font-weight:600;font-size:14.5px;line-height:1.2}.ph-head .s{font-size:12px;color:var(--ink2)}
+.chat{background:#F1EFEA;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:300px}
+.b{max-width:80%;padding:8px 11px;border-radius:14px;font-size:13.5px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.b.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.b.out{background:#DDE6FF;align-self:flex-end;border-top-right-radius:4px}
+.b small{display:block;font:400 10.5px 'Geist Mono',monospace;color:var(--ink2);margin-top:3px;text-align:right}
+.ocard{background:#fff;border-radius:14px;border:1px solid var(--line);padding:12px;font-size:13px;align-self:flex-end;width:86%;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ocard .t{font:500 10.5px 'Geist Mono',monospace;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.ocard .row{display:flex;justify-content:space-between;margin-top:6px}
+.ocard .pay{margin-top:10px;background:var(--cobalt);color:#fff;text-align:center;border-radius:10px;padding:8px;font-weight:500;font-size:13.5px}
+.float{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(24,24,27,.1);padding:12px 14px;font-size:13px}
+.float .k{font:500 10.5px 'Geist Mono',monospace;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.float .v{font-weight:600;font-size:17px;margin-top:2px}
+.f1{left:-30px;bottom:70px}.f2{right:-24px;top:70px}
+.ok{color:#0f8a4b}
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; border-radius: 12px; font-size: 16px; font-weight: 600; white-space: nowrap; }
-  .btn--solid { background: var(--btn-bg); color: var(--btn-fg); }
+/* sections */
+.sec{border-top:1px solid var(--line);position:relative}
+.sec .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;padding:96px 56px;position:relative}
+h2{font-size:48px;line-height:1.05;letter-spacing:-.035em;font-weight:600}
+.sec p.body,.foot-demo p.body{font-size:18px;color:#52525b;margin:22px 0 24px;max-width:460px}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
 
-  /* ---------- nav ---------- */
-  .nav { max-width: 1400px; margin: 0 auto; padding-inline: clamp(10px, 2vw, 20px); display: flex; align-items: center; gap: 24px; height: 72px; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-  .brand-logo { display: block; flex: none; }
-  .nav-spacer { flex: 1; }
-  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: var(--muted); }
-  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .nav-links a:hover { color: var(--fg); }
-  .nav-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; background: var(--btn-bg); color: var(--btn-fg); font-size: 14px; font-weight: 600; }
-  .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
-  .theme-btn[hidden] { display: none; }
-  .theme-btn:hover { color: var(--fg); }
-  .theme-btn .sun { display: none; }
-  html[data-theme='dark'] .theme-btn .sun { display: block; }
-  html[data-theme='dark'] .theme-btn .moon { display: none; }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-theme='light']) .theme-btn .sun { display: block; }
-    html:not([data-theme='light']) .theme-btn .moon { display: none; }
-  }
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.step{padding:34px 30px 40px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.step:last-child{border-right:0}
+.step .num{font:500 12px 'Geist Mono',monospace;color:var(--cobalt)}
+.step h3{font-size:22px;letter-spacing:-.02em;font-weight:600}
+.step p{color:var(--ink2);font-size:15.5px}
+.mini{background:var(--z100);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:230px;justify-content:flex-end}
+.mini .ocard{width:100%;align-self:stretch}
+.paid{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}
+.paid .dot{width:30px;height:30px;border-radius:50%;background:#E3F6EA;color:#0f8a4b;display:grid;place-items:center;font-weight:700}
+.needs{background:#fff;border:1px solid var(--ink);border-radius:14px;padding:11px 12px;font-size:12.5px}
+.needs b{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px;margin-right:6px}
 
-  /* ---------- hero: one panel; a ghost phone rises out of its bottom edge ---------- */
-  .hero-wrap { padding: 8px clamp(10px, 2vw, 20px) 0; }
-  .hero { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0; padding: 0; background: var(--hero-bg); border: 1px solid var(--hero-border); border-radius: 32px; overflow: hidden; color: var(--hero-fg); }
-  .phone { order: 2; flex: 0 1 440px; min-width: 0; height: 660px; margin: 56px auto 0; position: relative; overflow: hidden; border-radius: 60px 60px 0 0; border: 1px solid var(--phone-border); border-bottom: 0; background: var(--phone-fill); }
-  .phone-notch { position: absolute; left: 50%; top: 18px; margin-left: -65px; width: 130px; height: 30px; border-radius: 999px; background: var(--notch); }
-  .phone-stage { position: absolute; inset: 0; overflow: hidden; }
-  .evt { position: absolute; left: 10px; right: 10px; top: 50%; margin-top: -148px; opacity: 0; transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1), opacity 0.7s ease; will-change: transform, opacity; }
-  .evt:last-child { opacity: 1; }
-  .evt-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: var(--evt-bg); border: 1px solid var(--evt-border); border-radius: 22px; box-shadow: var(--evt-shadow); }
-  .evt-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--evt-icon-bg); color: var(--evt-icon-fg); }
-  .evt-title { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--evt-title); }
-  .evt-sub { margin-top: 3px; font-size: 15px; color: var(--evt-sub); }
-  .hero-copy { order: 1; flex: 1 1 460px; min-width: 0; align-self: center; padding: 72px 40px 72px clamp(24px, 4vw, 52px); }
-  .hero h1 { font-size: clamp(42px, 6vw, 72px); line-height: 0.98; font-weight: 600; letter-spacing: -0.05em; }
-  .hero h1 em { font-style: normal; color: var(--hero-em); }
-  .moments { margin-top: 20px; display: grid; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.025em; }
-  .moment { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); color: var(--verb-on); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0, 0, 1); }
-  .moment.on { opacity: 1; transform: none; }
-  .moment.out { transform: translateY(-10px); }
-  .hero-sub { margin-top: 22px; max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--hero-muted); }
-  .hero-note { margin-top: 14px; font-size: 14px; color: var(--hero-btn2-fg); opacity: 0.8; }
-  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .hero .btn--primary { background: var(--hero-btn-bg); color: var(--hero-btn-fg); }
-  .hero .btn--ghost { border: 1px solid var(--hero-btn2-border); color: var(--hero-btn2-fg); font-weight: 500; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise 0.8s cubic-bezier(0.2, 0, 0, 1) both; }
-  .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.3s; }
+.dotword{position:relative;border-top:1px solid var(--line);padding:30px 56px 10px;overflow:hidden}
+.dotword canvas{width:100%;display:block}
 
-  /* ---------- sections ---------- */
-  .section { border-top: 1px solid var(--line); }
-  .pad { padding-block: clamp(72px, 10vw, 120px); }
-  .h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.02; font-weight: 600; letter-spacing: -0.05em; }
-  .label { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.02em; color: var(--accent-text); }
-  .lead { font-size: 18px; line-height: 1.55; color: var(--muted); }
+.fhead{padding:90px 56px 50px}.startcta{padding:40px 56px 90px;border-top:1px solid var(--line)}@container (max-width:760px){.startcta{padding:30px 20px 56px}}
+#start .step{min-height:0}
+@container (max-width:760px){.fhead{padding:56px 20px 30px}}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.feat div{padding:34px 40px 38px 56px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.feat div:nth-child(2n){border-right:0;padding-left:40px;padding-right:56px}
+.feat h3{font-size:20px;letter-spacing:-.02em;font-weight:600;margin-bottom:8px}
+.feat p{color:var(--ink2);font-size:15.5px;max-width:420px}
 
-  .questions { display: flex; flex-wrap: wrap; gap: 48px 56px; }
-  .questions > * { flex: 1 1 420px; min-width: 0; }
-  .qlist { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.03em; color: var(--soft); }
-  .qlist li { padding: 18px 0; border-top: 1px solid var(--line); }
-  .qlist li:last-child { border-bottom: 1px solid var(--line); }
-  .questions .lead { margin-top: 24px; max-width: 480px; font-size: 17px; }
+.mapwrap{display:flex;justify-content:center;align-items:center;position:relative}
+.mapwrap canvas{width:100%;max-width:420px;display:block}
 
-  .steps { margin-top: clamp(40px, 6vw, 64px); }
-  .step { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
-  .step-num { flex: 0 0 56px; padding-top: 12px; font-size: 15px; color: var(--accent-text); }
-  .step-copy { flex: 1 1 340px; min-width: 0; padding-top: 4px; }
-  .step-copy h3 { font-size: clamp(26px, 3vw, 32px); line-height: 1.08; font-weight: 600; letter-spacing: -0.04em; }
-  .step-copy p { margin-top: 14px; max-width: 440px; font-size: 17px; line-height: 1.55; color: var(--muted); }
-  .vis { flex: 1 1 400px; min-width: 0; max-width: 520px; min-height: 244px; padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; }
-  .bubble { max-width: 84%; padding: 10px 14px; font-size: 14px; line-height: 1.4; }
-  .bubble--buyer { align-self: flex-start; background: var(--buyer); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; }
-  .bubble--shop { align-self: flex-end; background: var(--accent); color: #FFFFFF; border-radius: 16px 16px 4px 16px; }
-  .photo-row { align-self: flex-start; display: flex; align-items: flex-end; gap: 10px; max-width: 90%; }
-  .photo { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 12px; background: var(--photo); color: var(--faint); }
-  .ui-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .sum { align-self: flex-end; width: 80%; padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; }
-  .sum div { display: flex; justify-content: space-between; gap: 12px; }
-  .sum span:first-child { color: var(--faint); }
-  .sum .total { padding-top: 6px; border-top: 1px solid var(--line); font-weight: 600; }
-  .sum .total span:first-child { color: inherit; }
-  .num { font-variant-numeric: tabular-nums; }
-  .row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
-  .chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--tint-fg); background: var(--tint); white-space: nowrap; }
-  .chip--line { padding: 4px 10px; font-weight: 500; color: inherit; background: transparent; border: 1px solid var(--line); }
-  .pay-head { padding: 10px 14px; background: var(--card-head); font-size: 12px; color: var(--faint); }
-  .pay-body { padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; }
-  .pay-btn { align-self: flex-start; display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 600; }
-  .note { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-  .note-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); color: var(--tint-fg); }
-  .note > div { flex: 1; min-width: 0; }
-  .note b { display: block; font-size: 14px; font-weight: 600; }
-  .note small { display: block; margin-top: 1px; font-size: 12px; color: var(--faint); }
+.price{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.price>div{padding:80px 56px}
+.pcard{border:1px solid var(--line);background:#fff;border-radius:22px;padding:30px;max-width:440px}
+.pcard .tag{display:inline-block;font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--mist);color:var(--cobalt);padding:4px 9px;border-radius:999px}
+.pcard .big{font-size:56px;letter-spacing:-.04em;font-weight:600;margin:16px 0 4px}
+.pcard .big span{font-size:17px;font-weight:400;color:var(--ink2);letter-spacing:0}
+.pcard ul{list-style:none;margin:18px 0 24px;display:flex;flex-direction:column;gap:9px;font-size:15px;color:#3f3f46}
+.pcard li:before{content:"";display:inline-block;width:6px;height:6px;background:var(--cobalt);border-radius:50%;margin-right:10px;vertical-align:middle}
+.ph{border:1px dashed #c7c7cc;border-radius:6px;padding:0 5px;color:var(--ink2);font-size:.9em}
+.promise{margin-top:26px;font-size:15.5px;color:#3f3f46;max-width:440px;padding-left:16px;border-left:2px solid var(--cobalt)}
 
-  .trust { display: flex; flex-wrap: wrap; gap: 40px; padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 48px); background: var(--panel); border: 1px solid var(--panel-border); border-radius: 24px; }
-  .trust h2 { flex: 1 1 280px; font-size: clamp(32px, 4vw, 44px); line-height: 1.08; font-weight: 600; letter-spacing: -0.04em; }
-  .trust-grid { flex: 2 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
-  .trust-item { display: flex; gap: 14px; }
-  .tick { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--tint-fg); }
-  .trust-item h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-  .trust-item p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.faq{border-top:1px solid var(--line);padding:90px 56px;display:grid;grid-template-columns:1fr 1.3fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--ink2);font-weight:300;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);margin-top:10px;max-width:560px}
 
-  .trial { margin-top: clamp(32px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 24px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
-  .trial h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
-  .trial p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-  .trial .btn { height: 48px; }
+footer.ft{position:relative;background:var(--cobalt);color:#fff;overflow:hidden;padding:110px 56px 40px;min-height:640px;display:flex;flex-direction:column;justify-content:space-between}
+footer canvas{position:absolute;inset:0;width:100%;height:100%}
+footer .in{position:relative;z-index:2}
+footer h2{font-size:64px;max-width:760px}
+footer p{font-size:19px;color:#dbe4ff;max-width:480px;margin:22px 0 30px}
+footer .fmean{position:relative;z-index:2;margin-top:90px;border-top:1px solid rgba(255,255,255,.25);padding-top:26px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px}footer .fmean b{font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#cbd8ff}footer .fmean p{margin:0;font-size:20px;max-width:560px;color:#fff}@container (max-width:760px){footer .fmean{grid-template-columns:1fr;gap:12px;margin-top:60px}footer .fmean p{font-size:17px}}
+footer .bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;margin-top:50px;font-size:14px;color:#cbd8ff;flex-wrap:wrap;gap:14px}
+footer .btn.white{background:#FFB020;color:#18181B}footer .bot .lchip{background:#fff;border-radius:14px;padding:8px 14px;display:inline-flex}footer .bot img{height:26px}
+footer .bot .l{display:flex;gap:26px}
 
-  .tiers { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-  .tier { padding: 32px 28px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
-  .tier--lift { background: var(--growth); }
-  .tier h3 { font-size: 15px; font-weight: 600; color: var(--muted); }
-  .price { margin-top: 14px; font-size: 52px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .per { font-size: 14px; color: var(--muted); }
-  .tier .vol { margin-top: 24px; font-size: 15px; font-weight: 500; }
-  .tier .tnote { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.noanim .reveal{opacity:1;transform:none}
 
-  .final { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; }
-  .final h2 { max-width: 860px; font-size: clamp(48px, 8.5vw, 104px); line-height: 0.95; font-weight: 600; letter-spacing: -0.06em; }
-  .final h2 em { font-style: normal; color: var(--accent-text); }
+/* ---- phone layout via container query ---- */
+@container (max-width:760px){
+ .wrap,.nav{padding-left:20px;padding-right:20px}
+ .nav .links{display:none}.nav img{height:28px}
+ .hero{grid-template-columns:1fr;padding:20px 20px 60px;min-height:0;gap:34px}
+ h1{font-size:46px}.hero{padding:40px 20px 70px}.hero p.lead b{color:var(--ink);font-weight:500}.hero p.lead{font-size:17px;margin:18px 0 24px}
+ .hero .vis{margin-top:10px}.phone-m{width:100%;max-width:310px}
+ .f1{left:-6px;bottom:40px}.f2{right:-6px;top:40px}
+ .sec .grid,.faq,.price{grid-template-columns:1fr;gap:30px;padding:56px 20px}
+ .price{padding:0}.price>div{padding:48px 20px}
+ h2{font-size:34px}
+ .steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);padding:28px 20px}
+ .feat{grid-template-columns:1fr}.feat div,.feat div:nth-child(2n){padding:26px 20px;border-right:0}
+ .dotword{padding:20px 20px 0}
+ footer.ft{padding:70px 20px 30px;min-height:560px}footer h2{font-size:40px}
+ footer .bot{margin-top:70px}
+ .vline{display:none}
+}
 
-  /* ---------- get started, trust strip, questions ---------- */
-  .kicker { font-size: 13px; letter-spacing: 1.5px; color: var(--muted); }
-  .head2 { font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
-  .kicker + .head2 { margin-top: 14px; }
-  .head2 em { display: block; font-style: normal; color: var(--accent-text); }
+.meaning{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:60px;padding:56px;align-items:center}
+.meaning .w{font-size:56px;letter-spacing:-.04em;font-weight:600;line-height:1}
+.meaning .w small{display:block;font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.meaning p{font-size:22px;line-height:1.4;color:#3f3f46;max-width:560px;letter-spacing:-.01em}
+.meaning p b{color:var(--cobalt);font-weight:600}
+.seq>*{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.seq>.show{opacity:1;transform:none}
+.hero .float{display:none}.float{opacity:0;transform:scale(.92);transition:opacity .45s,transform .45s}
+.float.show{opacity:1;transform:none}
+.typing{align-self:flex-end;background:#DDE6FF;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--cobalt);opacity:.5;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.foot-demo{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;padding:90px 56px;align-items:center;border-top:1px solid var(--line)}
+.stagebox{position:relative;display:flex;justify-content:center;padding:40px 0;background:var(--z100);border-radius:28px;overflow:hidden}
+.stagebox canvas{position:absolute;inset:0;width:100%;height:100%}
+.dphone{position:relative;width:290px;height:560px;background:#fff;border-radius:36px;border:8px solid #18181B;overflow:hidden;box-shadow:0 30px 60px rgba(36,87,245,.18)}
+.dphone video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;background:#fff}
+.scene{position:absolute;inset:0;padding:18px 14px;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;gap:10px;background:#fff}
+.scene.on{opacity:1}
+.scene h4{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:6px 2px 4px}
+.li{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;font-size:13px}
+.li .tg{margin-left:auto;font:500 10px 'Geist Mono',monospace;background:var(--mist);color:var(--cobalt);padding:3px 7px;border-radius:999px;text-transform:uppercase}
+.li.hot{border-color:var(--cobalt);box-shadow:0 0 0 3px var(--mist)}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:6}
+.dots i{width:6px;height:6px;border-radius:50%;background:#d4d4d8;transition:.3s}.dots i.on{background:var(--cobalt);width:18px;border-radius:4px}
+.stagebox .tagp{position:absolute;left:16px;top:14px;z-index:3;font:500 11px 'Geist Mono',monospace;color:var(--ink2);background:#fff;border:1px dashed #c7c7cc;border-radius:6px;padding:3px 8px}
+@container (max-width:760px){.meaning,.foot-demo{grid-template-columns:1fr;gap:26px;padding:48px 20px}.meaning .w{font-size:44px}.meaning p{font-size:19px}}
 
-  .start { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .start li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; background: var(--panel); border-radius: 20px; }
-  .start-num { font-size: 14px; color: var(--accent-text); }
-  .start h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
-  .start p { font-size: 16px; line-height: 1.55; color: var(--muted); }
-  .start-tag { padding: 6px 14px; border-radius: 16px 16px 16px 4px; background: #FFB020; color: #18181B; font-size: 15px; font-weight: 600; }
+.prod{border-top:1px solid var(--line);padding:90px 56px 100px;text-align:left}
+.prod .phead p.body{font-size:18px;color:#52525b;margin:20px 0 0;max-width:460px}
+.monitor{margin:56px auto 0;max-width:1060px}
+.screen{background:#18181B;border-radius:20px;padding:10px;box-shadow:0 40px 80px rgba(24,24,27,.16)}
+.app{background:#fff;border-radius:12px;display:grid;grid-template-columns:96px 250px 1fr 270px;height:520px;overflow:hidden;font-size:13px;position:relative}
+.side{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.side img{width:30px;height:30px;margin:0 0 14px 6px}
+.side i{font-style:normal;padding:8px 10px;border-radius:8px;color:var(--ink2);font-size:12.5px}
+.side i.on{background:var(--mist);color:var(--cobalt);font-weight:500}
+.plist{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
+.plist .li{border:0;padding:9px 8px;border-radius:10px;align-items:flex-start;font-size:12.5px;gap:9px}
+.plist .li span{color:var(--ink2);font-size:12px}
+.plist .li .av{flex:none;width:30px;height:30px;font-size:11px}
+.plist .li.hot{background:var(--z100);box-shadow:none}
+.pthread{display:flex;flex-direction:column;min-width:0}
+.pthread .th{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pthread .chat{flex:1;min-height:0;padding:18px;gap:10px;justify-content:flex-start}
+.pthread .b{max-width:70%;font-size:13px}.pthread .ocard{width:250px}
+.pdet{border-left:1px solid var(--line);padding:16px 16px;position:relative;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line)}.kv span{color:var(--ink2)}
+.chipw{position:relative;height:26px;margin-bottom:4px}
+.chip{position:absolute;left:4px;top:0;font:500 11px 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.chip.wait{background:var(--z100);color:var(--ink2)}.chip.done{background:#E3F6EA;color:#0f8a4b;opacity:0}
+.tl{display:flex;flex-direction:column;gap:9px;margin-top:8px;font-size:12.5px}
+.tl .d{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid #d4d4d8;margin-right:9px}.tl .d.on{background:var(--cobalt);border-color:var(--cobalt)}
+.tpaid{color:var(--ink2)}
+.pack{margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:10px;text-align:center;padding:9px;color:var(--ink2);font-weight:500}
+.toast{position:absolute;right:14px;bottom:64px;background:#18181B;color:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.35;opacity:0;transform:translateY(-8px)}
+.toast span{width:24px;height:24px;border-radius:50%;background:#0f8a4b;display:grid;place-items:center;font-weight:700}
+.neck{width:90px;height:50px;background:linear-gradient(#d4d4d8,#e4e4e7);margin:0 auto}
+.base{width:240px;height:12px;border-radius:8px 8px 0 0;background:#d4d4d8;margin:0 auto}
+.monitor .a>*{opacity:0;transform:translateY(8px)}
+.monitor.play .a1{animation:up .5s .3s both}.monitor.play .a2{animation:up .5s 1.2s both}.monitor.play .a3{animation:up .5s 2.2s both}.monitor.play .a4{animation:up .5s 3.1s both}.monitor.play .a5{animation:up .5s 5.2s both}
+.monitor.play .chip.wait{animation:out .3s 5s both}.monitor.play .chip.done{animation:inn .4s 5.2s both}
+.monitor.play .tpaid{animation:paidl .1s 5.2s both}.monitor.play .tpaid .d{animation:dd .1s 5.2s both}
+.monitor.play .toast{animation:tin .5s 5.3s both,tout .4s 9s forwards}
+@keyframes up{to{opacity:1;transform:none}}@keyframes out{to{opacity:0}}@keyframes inn{to{opacity:1}}
+@keyframes paidl{to{color:var(--ink)}}@keyframes dd{to{background:var(--cobalt);border-color:var(--cobalt)}}
+@keyframes tin{to{opacity:1;transform:none}}@keyframes tout{to{opacity:0}}
+.nomotion .monitor .a>*,.nomotion .chip.done,.nomotion .toast{opacity:1;transform:none}.nomotion .chip.wait{opacity:0}
+@container (max-width:900px){.app{grid-template-columns:1fr 240px}.side,.plist{display:none}.app{height:auto;min-height:480px}.pthread .chat{min-height:420px}}
+@container (max-width:760px){.prod{padding:56px 20px}.app{grid-template-columns:1fr;height:auto}.pdet{border-left:0;border-top:1px solid var(--line)}.pthread .b{max-width:85%}.pthread .ocard{width:80%}.neck,.base{display:none}.screen{padding:6px;border-radius:16px}.monitor{margin-top:34px}}
 
-  .facts { margin-top: 96px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 28px 40px; border-block: 1px solid var(--line); }
-  .facts li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
-  .facts svg { flex: none; color: var(--accent-text); }
+.hv h1 .ha{color:var(--cobalt)}.hv h1 .hb{color:var(--ink2)}
+.hv{display:block;padding:70px 56px 90px}
+.hv2{padding-bottom:70px}.hv2 .txt2{text-align:center}.hv2 h1{font-size:72px;max-width:none;margin:0 auto}.hero.hv2 p.lead{margin:22px auto 28px;max-width:620px}
+.hv3 h1{font-size:72px;max-width:none}
+[data-at]{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+[data-at].show{opacity:1;transform:none}
+.hchip{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;font-style:normal}
+.hchip.w{background:var(--z100);color:var(--ink2)}.hchip.p{background:#E3F6EA;color:#0f8a4b}
+.flow{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;max-width:980px;margin:46px auto 0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:300px;justify-content:center}
+.col h6{font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.pl{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}
+.pl span{color:var(--ink2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl em{font-style:normal;background:#18181B;color:#fff;border-radius:999px;font-size:11px;padding:2px 7px}
+.ol{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.ol b{font-weight:600}.ol span{color:var(--ink2);flex:1}
+.mid{position:relative;height:300px;display:grid;place-items:center}
+.mid img{width:54px;height:54px;position:relative;z-index:2;border-radius:16px;box-shadow:0 0 0 8px var(--mist)}
+.mid .line{position:absolute;left:0;right:0;top:50%;height:0;border-top:2px dotted rgba(36,87,245,.35)}
+.mid .dot{position:absolute;top:calc(50% - 4px);left:0;width:8px;height:8px;border-radius:50%;background:var(--cobalt);animation:run 2.4s linear infinite}
+@keyframes run{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.t{font:500 10.5px 'Geist Mono',monospace;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.card3{margin:46px auto 0;max-width:900px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px rgba(24,24,27,.08);overflow:hidden}
+.head3{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 26px;border-bottom:1px solid var(--line)}
+.big3{font-size:38px;font-weight:600;letter-spacing:-.03em;position:relative;height:46px;min-width:200px}.big3 span{position:absolute;left:0;top:0}
+.tr{display:grid;grid-template-columns:90px 1.2fr 1fr 110px 140px;gap:10px;align-items:center;padding:14px 26px;border-bottom:1px solid var(--line);font-size:14px}
+.tr:last-child{border:0}.tr span{color:var(--ink2)}
+.chipbox{position:relative;height:24px}.chipbox .hchip{position:absolute;right:0;top:0}
+@container (max-width:760px){
+ .hv{padding:36px 20px 56px}.hv2 h1,.hv3 h1{font-size:44px}.hv2 .txt2{text-align:left}.hero.hv2 p.lead{margin-left:0}
+ .flow{grid-template-columns:1fr;margin-top:34px}.mid{height:70px}.mid .line{left:50%;right:auto;top:0;bottom:0;height:auto;border-top:0;border-left:2px dotted rgba(36,87,245,.35)}.mid .dot{display:none}
+ .col{min-height:0}.flow .col:first-child .pl:nth-child(n+5){display:none}
+ .tr{grid-template-columns:56px 1fr 124px;padding:12px 16px}.chipbox{width:124px}.tr>div:nth-child(2),.tr>span{display:none}.head3{padding:16px}.big3{font-size:30px}
+}
 
-  .faq { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 80px; }
-  .faq-intro p:last-child { margin-top: 16px; font-size: 16px; line-height: 1.55; color: var(--muted); }
-  .faq-intro a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
-  .faq details { border-top: 1px solid var(--line); }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; font-size: 20px; font-weight: 600; cursor: pointer; list-style: none; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; flex: none; color: var(--accent-text); }
-  .faq details[open] summary { padding-bottom: 12px; }
-  .faq details[open] summary::after { content: '\2013'; }
-  .faq details p { max-width: 680px; padding-bottom: 24px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.flow{position:relative}.fsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fsvg path{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .55s ease-out,opacity .5s}
+.fsvg path[data-k=o]{stroke:#FFB020}.fsvg path[data-k=o].dim{opacity:.45}
+.fsvg path.draw{stroke-dashoffset:0;opacity:1}.fsvg path.dim{opacity:.22}
+.flow .pl,.flow .ol{opacity:0;height:50px}.flow .pl.on,.flow .ol.on{opacity:1}
+.flow .pl.in{animation:slideL .6s ease-out both}.flow .ol.in{animation:slideO .5s ease-out both,ordglow 1.6s ease-out}
+@keyframes ordglow{0%{box-shadow:0 0 0 0 rgba(255,176,32,.9);border-color:#FFB020}60%{box-shadow:0 0 0 5px rgba(255,176,32,.25);border-color:#FFB020}100%{box-shadow:none;border-color:var(--line)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes slideO{from{opacity:.15;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.fsvg path.nt{transition:none}
+.fsvg path.off{opacity:0!important;transition:opacity 2.8s ease-in-out}
+.flow .pl.off,.flow .ol.off{opacity:0!important;transition:opacity 2.8s ease-in-out}
+.flow .mid{height:auto;align-self:center}
+.flow .mid img{transition:box-shadow .3s}.flow .mid img.pulse{box-shadow:0 0 0 8px var(--mist),0 0 0 16px rgba(36,87,245,.22)}
+.flow .col{min-height:0;justify-content:flex-start}
+.flow{grid-template-columns:1fr 190px 1fr}
+@container (max-width:760px){.fsvg{display:none}.flow{grid-template-columns:1fr}.flow .mid{padding:16px 0}.flow .col:first-child .pl:nth-child(n+5){display:none}.flow .col:last-child .ol:nth-child(n+6){display:none}}
 
-  .footer { background: #18181B; color: #FFFFFF; padding: 72px 0 40px; }
-  .footer-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
-  .footer .brand { gap: 12px; font-size: 26px; font-weight: 700; }
-  .footer-tag { margin-top: 18px; font-size: 18px; line-height: 1.4; }
-  .footer-tag em { display: block; font-style: normal; color: #8FA9FF; }
-  .footer-col h2 { margin: 0 0 4px; font-size: 12px; font-weight: 400; letter-spacing: 1.2px; color: #A1A1AA; }
-  .footer-col { display: flex; flex-direction: column; align-items: flex-start; font-size: 15px; }
-  .footer-col a { display: inline-flex; align-items: center; min-height: 36px; }
-  .footer a:hover { color: #8FA9FF; }
-  .footer a:focus-visible { outline-color: #8FA9FF; }
-  .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #3F3F46; font-size: 13px; color: #A1A1AA; }
+.step .mini{min-height:250px}
+.step .mini [data-at].b{transform:translateX(var(--x,0)) translateY(0)}
+.step .mini [data-at].b.show{transform:none}
+.srcchip{align-self:flex-end;font:500 10.5px 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--cobalt);background:var(--mist);border-radius:999px;padding:4px 10px}
+.step .ocard .row{margin-top:8px}.step .ocard .row span{color:var(--ink2)}
+.tk{font-style:normal;color:#0f8a4b;font-weight:700;margin-left:4px}
+.step .ocard .pay{margin-top:12px}
+.chipbox2{position:relative;width:70px;height:24px;flex:none}.chipbox2 .hchip{position:absolute;right:0;top:0}
+.toast2{background:#18181B;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;gap:10px;align-items:center}
+.toast2 span{width:20px;height:20px;border-radius:50%;background:#0f8a4b;display:grid;place-items:center;font-weight:700;font-size:12px}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-  /* ---------- small screens ---------- */
-  @media (max-width: 899px) {
-    .hero-copy { padding: 48px 24px 8px; }
-    .phone { height: 560px; }
-    .evt { margin-top: -118px; }
-  }
-  @media (max-width: 899px) {
-    .start, .faq { grid-template-columns: minmax(0, 1fr); }
-    .faq { gap: 40px; }
-    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
-  }
-  @media (max-width: 720px) {
-    .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer-top > :first-child { grid-column: 1 / -1; }
-    .footer-col a { min-height: 44px; }
-    .nav { gap: 16px; }
-    .nav-links .hide-sm { display: none; }
-    .nav-links { gap: 18px; }
-    .btn { height: 52px; }
-    .hero-actions .btn { flex: 1 1 auto; }
-    .step-num { flex-basis: 100%; padding-top: 0; }
-    .vis { padding: 18px; }
-    .price { font-size: 44px; }
-    .start li { padding: 24px; }
-    .facts { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 64px; }
-    .faq summary { font-size: 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .rise { animation: none !important; }
-    .evt, .moment { transition: none !important; }
-  }
+.pricehead{padding:90px 56px 40px}
+.pricehead .body{font-size:18px;color:#52525b;margin:22px 0 0;max-width:600px}
+.trialbar{margin:0 56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.trialbar h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.trialbar p{margin-top:4px;font-size:15px;color:var(--ink2)}
+.plans{margin:20px 56px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.plan{padding:32px 26px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.plan.lift{background:var(--mist)}
+.plan h3{font-size:15px;font-weight:600;color:var(--ink2)}
+.plan .amt{margin-top:14px;font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .per{font-size:14px;color:var(--ink2)}
+.plan .vol{margin-top:22px;font-size:15px;font-weight:500}
+.plan .tnote{font-size:14px;line-height:1.5;color:var(--ink2)}
+.pricefoot{margin:26px 56px 90px;max-width:640px;font-size:15px;color:var(--ink2)}
+@container (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@container (max-width:760px){.pricehead{padding:56px 20px 28px}.trialbar{margin:0 20px}.plans{margin:16px 20px 0;grid-template-columns:1fr}.pricefoot{margin:22px 20px 56px}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<div class="stage"><div class="frame" id="frame"><div class="lp">
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
-    <span class="nav-spacer"></span>
-    <nav class="nav-links" aria-label="Main">
-      <a class="hide-sm" href="#how">How it works</a>
-      <a class="hide-sm" href="#pricing">Pricing</a>
-      <a href="#" data-app-link="/login">Log in</a>
-    </nav>
-    <a class="nav-cta" href="#" data-app-link="/signup">Sign up</a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark theme" hidden>
-      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
-    </button>
-  </div>
-</header>
+<nav class="nav">
+  <a href="#" aria-label="Bowa home"><img src="assets/bowa-wordmark.png" alt="Bowa"></a>
+  <div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#" data-app-link="/login">Log in</a></div>
+  <a class="btn sm" href="#" data-app-link="/signup">Sign up</a>
+</nav>
 
-<main id="main">
-
-  <!-- Hero -->
-  <section class="hero-wrap">
-    <div class="hero">
-      <div class="phone" aria-hidden="true">
-        <div class="phone-notch"></div>
-        <div class="phone-stage" id="stage">
-          <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3V6a1 1 0 0 1 1-1z"/></svg></span><div><p class="evt-title">Question answered</p><p class="evt-sub">Replied in 4 seconds · 2:14am</p></div></div></div>
-          <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V5h7l9 9-7 7-9-9z"/></svg></span><div><p class="evt-title">Size and price agreed</p><p class="evt-sub">Medium · GH₵420</p></div></div></div>
-          <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/></svg></span><div><p class="evt-title">Location received</p><p class="evt-sub">Tema, Greater Accra</p></div></div></div>
-          <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><p class="evt-title">Payment link sent</p><p class="evt-sub">Card or mobile money</p></div></div></div>
-          <div class="evt"><div class="evt-card"><span class="evt-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><p class="evt-title">Order paid</p><p class="evt-sub">GH₵420.00 · Ama K., Tema</p></div></div></div>
-        </div>
-      </div>
-
-      <div class="hero-copy">
-        <h1 class="rise">Every DM answered.<br><em>Every order taken.</em></h1>
-        <p class="moments rise d1" id="moments">
-          <span class="moment on">At 2am.</span><span class="moment">During lunch.</span><span class="moment">While you're with a customer.</span><span class="moment">While you sleep.</span>
-        </p>
-        <p class="hero-sub rise d2">Pick the chat app your buyers use, and Bowa replies to every DM in your shop's own voice, day and night. You stop checking your chats. When they're ready to buy, it takes the order and sends the payment link too.</p>
-        <div class="hero-actions rise d3">
-          <a class="btn btn--primary" href="#" data-app-link="/signup">Start free for 45 days</a>
-          <a class="btn btn--ghost" href="#how">See how it works</a>
-        </div>
-        <p class="hero-note rise d3">Free for 45 days. Up to 15 orders and 100 buyer chats, whichever comes first.</p>
-      </div>
+<section class="hero hv hv2" id="hv2">
+  <div class="txt2"><h1><span class="ha">Busy is good.</span> <span class="hb">Buried is not.</span></h1><p class="lead">Bowa answers your customers on WhatsApp and Telegram, takes each order and collects the payment, <b>so your sales are not limited by how many chats you can handle.</b></p><a class="btn" href="#" data-app-link="/signup">Sign up →</a></div>
+  <div class="flow loop2" id="flow"><svg class="fsvg" id="fsvg"></svg><div class="col" id="cchats"><h6>Your chats</h6><div class="pl" data-i="0"><div class="av">AA</div><span>is it available?</span><em>3</em></div><div class="pl" data-i="1"><div class="av">KM</div><span>how much?</span><em>2</em></div><div class="pl" data-i="2"><div class="av">EB</div><span>delivery to Kumasi?</span><em>5</em></div><div class="pl" data-i="3"><div class="av">YO</div><span>send price pls</span><em>4</em></div><div class="pl" data-i="4"><div class="av">AB</div><span>size 40?</span><em>1</em></div></div><div class="mid" id="mid"><img id="logo" src="assets/bowa-mark.png" alt=""></div><div class="col" id="corders"><h6>Your orders</h6><div class="ol" data-i="0"><b>#1042</b><span>Air Max Dn · 43</span><i class="hchip p">Paid</i></div><div class="ol" data-i="1"><b>#1043</b><span>Converse high · 42</span><i class="hchip p">Paid</i></div><div class="ol" data-i="2"><b>#1044</b><span>Nike Initiator · 41</span><i class="hchip p">Paid</i></div><div class="ol" data-i="3"><b>#1045</b><span>Prada · 44</span><i class="hchip p">Paid</i></div><div class="ol" data-i="4"><b>#1046</b><span>New Balance · 40</span><i class="hchip p">Paid</i></div></div></div>
+</section>
+<section class="sec" id="how">
+  <div class="grid">
+    <div class="reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From first message to <span class="hl">paid.</span></h2>
+      <p class="body">Customers keep chatting where they already do. Bowa handles each conversation, from the first question to the payment, and gives you a clean list of paid orders.</p>
     </div>
-  </section>
-
-  <!-- The questions -->
-  <section>
-    <div class="wrap pad questions">
-      <h2 class="h2">The same handful of questions. Asked all day, every day.</h2>
-      <div>
-        <ul class="qlist">
-          <li>"Is this still available?"</li>
-          <li>"Do you have it in medium?"</li>
-          <li>"How much for two?"</li>
-          <li>"Can I pay on delivery?"</li>
-        </ul>
-        <p class="lead">Reply late and they've already messaged the next shop.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section" id="how">
-    <div class="wrap pad">
-      <p class="label">HOW IT WORKS</p>
-      <h2 class="h2" style="margin-top:14px;max-width:760px">A buyer messages. You carry on with your day.</h2>
-      <ol class="steps">
-
-        <li class="step">
-          <span class="step-num mono" aria-hidden="true">01</span>
-          <div class="step-copy"><h3>A buyer sends a photo and asks.</h3><p>Your assistant replies in seconds, in your shop's own name and tone.</p></div>
-          <div class="vis" aria-hidden="true">
-            <div class="photo-row">
-              <span class="photo"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h24l2.5 22h-29L12 18z"/><path d="M18 18a6 6 0 0 1 12 0"/></svg></span>
-              <div class="bubble bubble--buyer">Hi, is this still available?</div>
-            </div>
-            <div class="bubble bubble--shop">Yes! We have it in S, M, L. GH₵420.</div>
-          </div>
-        </li>
-
-        <li class="step">
-          <span class="step-num mono" aria-hidden="true">02</span>
-          <div class="step-copy"><h3>Size, price and delivery address, sorted.</h3><p>Settled in seconds, without you typing the same answer for the fiftieth time today. The buyer just drops a pin, so there are no misspelled streets.</p></div>
-          <div class="vis" aria-hidden="true">
-            <div class="bubble bubble--buyer">Okay, I'll take medium</div>
-            <div class="ui-card sum">
-              <div><span>Cream Linen Shirt · M</span><span class="num">GH₵420.00</span></div>
-              <div class="total"><span>Total</span><span class="num">GH₵420.00</span></div>
-            </div>
-            <div class="ui-card note">
-              <span class="note-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-              <div><b>Tema, Greater Accra</b></div>
-              <span class="chip">Pin confirmed</span>
-            </div>
-          </div>
-        </li>
-
-        <li class="step">
-          <span class="step-num mono" aria-hidden="true">03</span>
-          <div class="step-copy"><h3>The buyer gets a secure payment link.</h3><p>Card or mobile money. No chasing.</p></div>
-          <div class="vis" aria-hidden="true">
-            <div class="ui-card">
-              <div class="pay-head">Payments by Paystack</div>
-              <div class="pay-body">
-                <strong style="font-size:16px;font-weight:600">Pay GH₵420.00 to Aïsha Closet</strong>
-                <div style="display:flex;gap:8px"><span class="chip chip--line">Card</span><span class="chip chip--line">Mobile money</span></div>
-                <span class="pay-btn">Pay GH₵420.00</span>
-                <span style="font-size:12px;color:var(--faint)">Delivery is arranged by the seller.</span>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <li class="step">
-          <span class="step-num mono" aria-hidden="true">04</span>
-          <div class="step-copy"><h3>You hear from it when there's money or a question.</h3><p>Name, address and amount, ready for you to book your courier. If it isn't sure, it asks you first.</p></div>
-          <div class="vis" aria-hidden="true">
-            <div class="ui-card note">
-              <span class="note-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
-              <div><b>New order paid</b><small>Ama K., Tema · GH₵420.00</small></div>
-            </div>
-            <div class="ui-card note">
-              <span class="note-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></span>
-              <div><b>Question from a buyer</b><small>Do you deliver to Kumasi?</small></div>
-              <span class="chip">Needs you</span>
-            </div>
-          </div>
-        </li>
-
-      </ol>
-    </div>
-  </section>
-
-  <!-- Trust -->
-  <section>
-    <div class="wrap" style="padding-bottom:clamp(72px,10vw,112px)">
-      <div class="trust">
-        <h2>Nothing new for your buyers to learn.</h2>
-        <div class="trust-grid">
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Lives on WhatsApp and Telegram</h3><p>Where your buyers already are. No new app to download.</p></div></div>
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>It sounds like you</h3><p>Same shop name, same tone. Buyers just get a quick, friendly answer.</p></div></div>
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Buyers pay securely</h3><p>By card or mobile money.</p></div></div>
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>You're never locked out</h3><p>Step into any chat yourself, any time. You're always in control.</p></div></div>
-          <div class="trust-item"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Its own number on WhatsApp</h3><p>The assistant needs a number just for it. Your orders get their own, so your personal WhatsApp stays yours.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Get started, with the trust strip under it -->
-  <section class="section" id="start">
-    <div class="wrap pad">
-      <p class="kicker mono">GET STARTED</p>
-      <h2 class="head2">Live in about 10 minutes. <em>No tech skills needed.</em></h2>
-      <ol class="start">
-        <li><span class="start-num mono" aria-hidden="true">01</span><h3>Connect your chat app</h3><p>WhatsApp or Telegram, whichever your buyers message you on.</p></li>
-        <li><span class="start-num mono" aria-hidden="true">02</span><h3>Add your products</h3><p>Photos, prices, sizes and how much you have in stock. Bowa answers from this.</p></li>
-        <li><span class="start-num mono" aria-hidden="true">03</span><h3>Share your link</h3><p>Put it in your WhatsApp status and anywhere your buyers find you.</p><span class="start-tag">Orders come in</span></li>
-      </ol>
-      <ul class="facts">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments by Paystack</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Your buyers' data stays yours</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>No commission on sales</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/></svg>Built in Accra</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="section" id="pricing">
-    <div class="wrap pad">
-      <p class="label">PRICING</p>
-      <h2 class="h2" style="margin-top:14px;max-width:760px">Pay for the orders you close. Not the messages you get.</h2>
-      <p class="lead" style="margin-top:20px;max-width:600px">Plans are based on orders, and each one includes plenty of buyer chats, so a quiet week costs you nothing extra. No commission. Upgrade or downgrade any time. Every shop starts with a 45-day free trial.</p>
-      <div class="trial" style="margin-top:clamp(32px,5vw,48px)">
-        <div><h3>Try it free for 45 days</h3><p>Up to 15 orders and 100 buyer chats, whichever comes first. Pick a plan when you are ready to keep going.</p></div>
-        <a class="btn btn--solid" href="#" data-app-link="/signup">Start free</a>
-      </div>
-      <div class="tiers" style="margin-top:20px">
-        <div class="tier"><h3>Starter</h3><p class="price">GH₵400</p><p class="per">per month</p><p class="vol">Up to 40 orders a month</p><p class="tnote">200 buyer chats included. Good for getting started.</p></div>
-        <div class="tier tier--lift"><h3>Growth</h3><p class="price">GH₵1,200</p><p class="per">per month</p><p class="vol">Up to 120 orders a month</p><p class="tnote">600 buyer chats included. About 30 orders a week.</p></div>
-        <div class="tier"><h3>Pro</h3><p class="price">GH₵3,000</p><p class="per">per month</p><p class="vol">Up to 300 orders a month</p><p class="tnote">1,500 buyer chats included. About 70 orders a week. High-volume sellers.</p></div>
-        <div class="tier"><h3>Scale</h3><p class="price">GH₵5,700</p><p class="per">per month</p><p class="vol">Up to 600 orders a month</p><p class="tnote">2,800 buyer chats included. Multi-staff operations.</p></div>
-      </div>
-      <p class="lead" style="margin-top:28px;max-width:640px;font-size:15px">A buyer chat is one buyer's conversation with your shop. If you go over your plan, you pay only for the extra: extra orders at GH₵12 each and extra buyer chats at GH₵2.50 each. WhatsApp message fees are already covered in your plan.</p>
-    </div>
-  </section>
-
-  <!-- Questions -->
-  <section class="section" id="faq">
-    <div class="wrap pad faq">
-      <div class="faq-intro">
-        <p class="kicker mono">QUESTIONS</p>
-        <h2 class="head2">Before you <em>sign up.</em></h2>
-        <p>Something else? <a href="mailto:bowa.support@gmail.com">Message us</a> and a person will reply.</p>
-      </div>
-      <div>
-        <details open>
-          <summary>Do I need a new WhatsApp number?</summary>
-          <p>On WhatsApp, yes. The assistant needs a number just for it, so your orders get their own and your personal WhatsApp stays yours.</p>
-        </details>
-        <details open>
-          <summary>What happens when my free trial ends?</summary>
-          <p>The trial lasts 45 days, or until your first 15 orders or 100 buyer chats, whichever comes first. Then pick a plan to keep going. We'll remind you before it ends, and nothing is charged without you choosing.</p>
-        </details>
-        <details open>
-          <summary>Can I cancel or change plans?</summary>
-          <p>Yes. Upgrade, downgrade or stop any time. There's no contract and no commission on your sales.</p>
-        </details>
-        <details open>
-          <summary>What if it gets something wrong?</summary>
-          <p>If Bowa isn't sure, it asks you before it answers. You can step into any chat yourself, any time, and it only quotes the prices and stock you've set.</p>
-        </details>
-        <details open>
-          <summary>Will my buyers know they're talking to Bowa?</summary>
-          <p>Yes, briefly. Bowa replies in your shop's name and tone, and buyers can ask to speak to you at any time.</p>
-        </details>
-        <details open>
-          <summary>Does it understand Pidgin?</summary>
-          <p>Yes. It reads mixed English and Pidgin the way buyers really type, typos and all.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final call -->
-  <section class="section">
-    <div class="wrap pad final">
-      <h2>Let your shop <em>answer itself.</em></h2>
-      <div><a class="btn btn--solid" style="height:56px;padding:0 30px" href="#" data-app-link="/signup">Start free for 45 days</a><p style="margin-top:12px;font-size:14px;color:var(--muted)">Up to 15 orders and 100 buyer chats, whichever comes first.</p></div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div>
-        <a class="brand" href="#" aria-label="Bowa home"><svg class="brand-logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2457F5"/><path d="M20 12H33A9 9 0 0 1 33 30H20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 30H37A11 11 0 0 1 37 52H20Z" fill="#FFB020" stroke="#FFB020" stroke-width="3" stroke-linejoin="round"/></svg>Bowa</a>
-        <p class="footer-tag">Every DM answered. <em>Every order taken.</em></p>
-      </div>
-      <nav class="footer-col" aria-labelledby="footProduct">
-        <h2 class="mono" id="footProduct">PRODUCT</h2>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">Questions</a>
-        <a href="#" data-app-link="/login">Log in</a>
-      </nav>
-      <nav class="footer-col" aria-labelledby="footCompany">
-        <h2 class="mono" id="footCompany">COMPANY</h2>
-        <a href="mailto:bowa.support@gmail.com">Contact</a>
-      </nav>
-      <nav class="footer-col" aria-labelledby="footLegal">
-        <h2 class="mono" id="footLegal">LEGAL</h2>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-      </nav>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Bowa Technologies · Accra, Ghana</span>
-      <a href="mailto:bowa.support@gmail.com">bowa.support@gmail.com</a>
+    <div class="reveal" style="align-self:center;color:var(--ink2);font-size:18px;max-width:520px">
+      Nothing to learn and no new app for your customers. They keep chatting where they already chat, and you keep your shop.
     </div>
   </div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">01</div><h3>They ask</h3><p>Price, size, colour, delivery. Bowa answers from your own catalogue.</p>
+      <div class="mini loop" data-period="9500">
+        <div class="b in" data-at="400" data-end="9000" style="--x:-26px">Do you have the Converse high top, black?</div>
+        <div class="typing" data-at="1500" data-end="2700"><i></i><i></i><i></i></div>
+        <div class="b out" data-at="2700" data-end="9000" style="--x:26px">Yes! Sizes 40 to 45, GH₵420. Which size?</div>
+        <div class="srcchip" data-at="3500" data-end="9000">From your catalogue · in stock</div>
+      </div></div>
+    <div class="step reveal"><div class="num">02</div><h3>The order is taken</h3><p>Item, size, address and total, written down properly. A Pay now link goes to the customer.</p>
+      <div class="mini loop" data-period="9500"><div class="ocard">
+        <div class="t">Order #1043</div>
+        <div class="row" data-at="500" data-end="9000"><span>Item</span><b>Converse high · black <i class="tk">✓</i></b></div>
+        <div class="row" data-at="1300" data-end="9000"><span>Size</span><b>42 <i class="tk">✓</i></b></div>
+        <div class="row" data-at="2100" data-end="9000"><span>Deliver to</span><b>East Legon <i class="tk">✓</i></b></div>
+        <div class="row" data-at="2900" data-end="9000"><span>Total</span><b>GH₵450 <i class="tk">✓</i></b></div>
+        <div class="pay" data-at="3700" data-end="9000">Pay now link sent</div></div></div></div>
+    <div class="step reveal"><div class="num">03</div><h3>You get paid</h3><p>You see the paid order and pack it. Anything unusual is flagged for you to answer.</p>
+      <div class="mini loop" data-period="9500">
+        <div class="paid"><div class="dot" id="pdot">✓</div><div style="flex:1"><b>Order #1043</b><br><span style="color:var(--ink2)">GH₵450 · Mobile Money</span></div>
+          <div class="chipbox2"><i class="hchip w" data-at="200" data-end="2800">Awaiting</i><i class="hchip p" data-at="2800" data-end="9000">Paid</i></div></div>
+        <div class="toast2" data-at="3000" data-end="9000"><span>✓</span>Payment received · GH₵450</div>
+
+        <div class="needs" data-at="5000" data-end="9000"><b>Needs you</b>Customer wants a different colour than listed</div>
+      </div></div>
+  </div>
+</section>
+
+
+
+
+
+<section class="sec">
+  <div class="fhead reveal"><h2>Orders? <span class="hl">Handled.</span></h2></div>
+  <div class="feat">
+    <div class="reveal"><h3>Knows your catalogue</h3><p>Prices in cedis, sizes, colours and what is in stock. Bowa only says what is true in your shop.</p></div>
+    <div class="reveal"><h3>Takes the whole order</h3><p>It asks for what is missing: size, address, phone number. Then it writes up the order for you.</p></div>
+    <div class="reveal"><h3>Pay now, in one tap</h3><p>Customers pay with Mobile Money or card from the chat. You see it the moment it lands.</p></div>
+    <div class="reveal"><h3>Tells you when it needs you</h3><p>Haggling, special requests, upset customers. Bowa flags them and waits for your answer.</p></div>
+    <div class="reveal"><h3>WhatsApp and Telegram</h3><p>Connect the number your customers already know. Same shop, one inbox.</p></div>
+    <div class="reveal"><h3>Handles many chats at once</h3><p>Ten customers asking at the same time, or a hundred. Every conversation stays separate and every order stays straight.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="fhead reveal"><div class="eyebrow">Get started</div><h2>Taking orders in <span class="hl">three steps.</span></h2></div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">01</div><h3>Sign up</h3><p>Create your account. It takes a few minutes and your first 30 days are free.</p></div>
+    <div class="step reveal"><div class="num">02</div><h3>Connect your chats</h3><p>Link your WhatsApp or Telegram, the one your customers already message.</p></div>
+    <div class="step reveal"><div class="num">03</div><h3>Add your products</h3><p>Add what you sell and your prices. Bowa starts answering and taking orders.</p></div>
+  </div>
+  <div class="startcta reveal"><a class="btn" href="#" data-app-link="/signup">Sign up →</a></div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="pricehead reveal">
+    <div class="eyebrow">Pricing</div>
+    <h2>Priced by orders. Not by messages.</h2>
+    <p class="body">Plans are based on orders, and each one includes plenty of buyer chats, so a quiet week costs you nothing extra. No commission. Upgrade or downgrade any time.</p>
+  </div>
+  <div class="trialbar reveal">
+    <div><h3>Try it free for 30 days</h3><p>Up to 15 orders and 100 buyer chats, whichever comes first. Pick a plan when you are ready to keep going.</p></div>
+    <a class="btn" href="#" data-app-link="/signup">Start free</a>
+  </div>
+  <div class="plans reveal">
+    <div class="plan"><h3>Starter</h3><p class="amt">GH₵400</p><p class="per">per month</p><p class="vol">Up to 40 orders a month</p><p class="tnote">200 buyer chats included. Good for getting started.</p></div>
+    <div class="plan lift"><h3>Growth</h3><p class="amt">GH₵1,200</p><p class="per">per month</p><p class="vol">Up to 120 orders a month</p><p class="tnote">600 buyer chats included. About 30 orders a week.</p></div>
+    <div class="plan"><h3>Pro</h3><p class="amt">GH₵3,000</p><p class="per">per month</p><p class="vol">Up to 300 orders a month</p><p class="tnote">1,500 buyer chats included. About 70 orders a week. High-volume sellers.</p></div>
+    <div class="plan"><h3>Scale</h3><p class="amt">GH₵5,700</p><p class="per">per month</p><p class="vol">Up to 600 orders a month</p><p class="tnote">2,800 buyer chats included. Multi-staff operations.</p></div>
+  </div>
+  <p class="pricefoot reveal">A buyer chat is one buyer's conversation with your shop. If you go over your plan, you pay only for the extra: extra orders at GH₵12 each and extra buyer chats at GH₵2.50 each. WhatsApp message fees are already covered in your plan.</p>
+</section>
+
+<section class="faq" id="faq">
+  <div class="reveal"><div class="eyebrow">Questions</div><h2>Good to <span class="hl">know.</span></h2><p class="body" style="margin-top:20px;font-size:16px;color:var(--ink2)">Something else? <a href="mailto:bowa.support@gmail.com" class="quiet">Message us</a> and a person will reply.</p></div>
+  <div class="reveal">
+    <details open><summary>Do my customers need to install anything?</summary><p>No. They message your WhatsApp or Telegram as usual.</p></details>
+    <details><summary>Do I need a new WhatsApp number?</summary><p>On WhatsApp, yes. Bowa needs a number just for it, so your orders get their own and your personal WhatsApp stays yours.</p></details>
+    <details><summary>What if Bowa does not know the answer?</summary><p>It does not guess. It flags the chat as needing you, and you reply when you are ready.</p></details>
+    <details><summary>How do I get paid?</summary><p>Customers tap Pay now and pay with Mobile Money or card. Paid orders show up in your Bowa app.</p></details>
+    <details><summary>What happens when my free trial ends?</summary><p>The trial lasts 30 days, or until your first 15 orders or 100 buyer chats, whichever comes first. Then pick a plan to keep going. We will remind you before it ends, and nothing is charged without you choosing.</p></details>
+    <details><summary>Can I cancel or change plans?</summary><p>Yes. Upgrade, downgrade or stop any time. There is no contract and no commission on your sales.</p></details>
+    <details><summary>Does it understand Pidgin?</summary><p>Yes. It reads mixed English and Pidgin the way buyers really type, typos and all.</p></details>
+  </div>
+</section>
+
+<footer class="ft">
+  <canvas id="rise"></canvas>
+  <div class="in reveal">
+    <h2>Busy is good. Let Bowa handle the rest.</h2>
+    <p>Start your 30-day free trial and see your first orders come in.</p>
+    <a class="btn white" href="#" data-app-link="/signup">Sign up →</a>
+  </div>
+  <div class="fmean reveal"><b>Bowa</b><p>“Boa” means “to help” in Twi. Bowa is that help, for every seller busy selling.</p></div>
+  <div class="bot"><span class="lchip"><img src="assets/bowa-wordmark.png" alt="Bowa"></span><div class="l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:bowa.support@gmail.com">Contact</a></div><div>© 2026 Bowa · Accra, Ghana</div></div>
 </footer>
 
+</div></div></div>
+
 <script>
-  // Where the seller app lives, picked from the address this page is served on, so the staging and
-  // main branches carry the same file. Only the live domain points at prod; anything else
-  // (staging, Vercel previews) points at the staging app.
-  // Every <a data-app-link="/path"> on the page points at APP_URL + path.
+const COB='36,87,245';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=id=>document.getElementById(id);
+function fit(c){const r=c.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h:r.height}}
+function rnd(s){return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+
+/* hero cloud: dots on a loose grid inside soft blobs */
+function heroCloud(){
+  const c=$('cloud');if(!c)return;const {x,w,h}=fit(c);if(w<10)return;const R=rnd(7);
+  const phone=w<760;
+  const blobs=phone?[[.5,.86,.6,.16],[.12,.95,.3,.08]]:[[.77,.52,.24,.36]];
+  const sp=phone?13:15;const pts=[];
+  for(let gy=0;gy<h;gy+=sp)for(let gx=((gy/sp)%2)*sp/2;gx<w;gx+=sp){
+    let v=0;for(const b of blobs){const dx=(gx/w-b[0])/b[2],dy=(gy/h-b[1])/b[3];v=Math.max(v,1-Math.hypot(dx,dy))}
+    v+= (R()-.5)*.35;
+    if(v>0.05)pts.push([gx,gy,Math.min(1,v*1.6),R()*6.28]);
+  }
+  function draw(t){x.clearRect(0,0,w,h);for(const p of pts){const tw=0;const r=(1+p[2]*3.1+tw*.5)*.75;x.fillStyle=`rgba(${COB},${.06+p[2]*.3})`;x.beginPath();x.arc(p[0],p[1],r,0,6.283);x.fill()}}
+  heroCloud.draw=draw;draw(0);
+}
+/* dotted word */
+async function dotWord(){
+  const c=$('word');const r=c.parentElement.getBoundingClientRect();const w=r.width-(parseFloat(getComputedStyle(c.parentElement).paddingLeft)*2);if(w<50)return;
+  try{await document.fonts.load('700 200px Geist')}catch(e){}
+  const phone=w<500;const m=document.createElement('canvas').getContext('2d');
+  const l1='Orders,',l2='handled.';
+  m.font='700 100px Geist, sans-serif';
+  const fs=phone?100*w/Math.max(m.measureText(l1).width,m.measureText(l2).width)*.98:100*w/m.measureText(l1+' '+l2).width*.98;
+  const h=Math.ceil(phone?fs*2.15:fs*1.2);c.style.height=h+'px';const {x}=fit(c);
+  const o=document.createElement('canvas');o.width=Math.round(w);o.height=h;const ox=o.getContext('2d');
+  ox.fillStyle='#000';ox.font=`700 ${fs}px Geist, sans-serif`;
+  ox.fillText(l1,0,fs*.88);ox.fillText(l2,phone?0:ox.measureText(l1+' ').width,phone?fs*1.95:fs*.88);
+  const d=ox.getImageData(0,0,o.width,o.height).data;const sp=phone?4.6:8.5;const R=rnd(3);
+  for(let gy=sp/2;gy<h;gy+=sp)for(let gx=sp/2;gx<w;gx+=sp){const a=d[(((gy|0)*o.width)+(gx|0))*4+3]/255;if(a>.4){const rr=sp*.36*(.75+R()*.35);x.fillStyle=`rgba(${COB},${.75+R()*.25})`;x.beginPath();x.arc(gx,gy,rr,0,6.283);x.fill()}}
+}
+/* Ghana map (rough outline, lon/lat) */
+const GH=[[-3.11,5.11],[-2.95,5.9],[-3.25,6.6],[-2.75,7.8],[-2.65,8.1],[-2.95,9.0],[-2.7,9.9],[-2.85,10.4],[-2.95,11.0],[-0.15,11.15],[0.5,11.0],[0.0,10.7],[0.5,10.4],[0.3,9.5],[0.5,8.7],[0.6,7.6],[0.55,6.8],[1.2,6.1],[1.0,5.8],[0.0,5.6],[-1.0,5.0],[-2.0,4.75]];
+const CITIES=[['Accra',-0.19,5.6],['Kumasi',-1.62,6.69],['Tamale',-0.84,9.4],['Takoradi',-1.75,4.9]];
+function inPoly(px,py){let c=false;for(let i=0,j=GH.length-1;i<GH.length;j=i++){const a=GH[i],b=GH[j];if((a[1]>py)!=(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function ghMap(){
+  const c=$('map');const w=c.getBoundingClientRect().width;if(w<50)return;const lon0=-3.4,lon1=1.4,lat0=4.5,lat1=11.3;const k=w/(lon1-lon0);const h=(lat1-lat0)*k;c.style.height=h+'px';const {x}=fit(c);
+  const sp=Math.max(7,w/42);const R=rnd(11);
+  for(let gy=sp/2;gy<h;gy+=sp)for(let gx=sp/2+((gy/sp|0)%2)*sp/2;gx<w;gx+=sp){const lon=lon0+gx/k,lat=lat1-gy/k;if(inPoly(lon,lat)){x.fillStyle=`rgba(${COB},${.35+R()*.45})`;x.beginPath();x.arc(gx,gy,sp*.3,0,6.283);x.fill()}}
+  x.font="500 12px 'Geist Mono',monospace";
+  for(const [n,lo,la] of CITIES){const px=(lo-lon0)*k,py=(lat1-la)*k;x.fillStyle='#fff';x.beginPath();x.arc(px,py,sp*.95,0,6.283);x.fill();x.strokeStyle=`rgb(${COB})`;x.lineWidth=2;x.stroke();x.fillStyle=`rgb(${COB})`;x.beginPath();x.arc(px,py,sp*.4,0,6.283);x.fill();x.fillStyle='#18181B';x.textAlign=lo<-1?'right':'left';x.fillText(n,px+(lo<-1?-sp*1.5:sp*1.5),py+4)}
+}
+/* rising clouds in footer */
+let riseState;
+function rise(){
+  const c=$('rise');const {x,w,h}=fit(c);if(w<10)return;const R=rnd(21);const sp=w<700?12:15;const clouds=[];
+  const n=w<700?2:3;for(let i=0;i<n;i++)clouds.push({cx:(w<700?(.55+i*.3)*w:(.56+i*.17)*w)+(R()-.5)*w*.04,rw:w*(w<700?.22:.11),rh:h*.2,ph:R()*10,sp:.4+R()*.5});
+  riseState={x,w,h,sp,clouds};
+  function draw(t){const{x,w,h,sp,clouds}=riseState;x.clearRect(0,0,w,h);x.save();x.beginPath();x.rect(w*.45,0,w*.55,h*(w<700?.4:.58));x.clip();
+    for(const cl of clouds){const prog=reduce?.6:((t/1000*cl.sp*.05+cl.ph)%1);const cy=h*1.05-prog*h*1.1;
+      for(let gy=cy-cl.rh;gy<cy+cl.rh;gy+=sp)for(let gx=cl.cx-cl.rw;gx<cl.cx+cl.rw;gx+=sp){const dx=(gx-cl.cx)/cl.rw,dy=(gy-cy)/cl.rh;const v=1-Math.hypot(dx,dy);if(v>.05){const fade=Math.min(1,prog*4)*Math.min(1,(1-prog)*3);x.fillStyle=`rgba(255,255,255,${(.15+v*.6)*fade})`;x.beginPath();x.arc(gx,gy,.8+v*2.6,0,6.283);x.fill()}}}x.restore()}
+  rise.draw=draw;draw(0);
+}
+function build(){heroCloud();rise()}
+let raf;function loop(t){if(!reduce){heroCloud.draw&&heroCloud.draw(t);rise.draw&&rise.draw(t)}raf=requestAnimationFrame(loop)}
+document.fonts.ready.then(()=>{build();loop(0)});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,150)}).observe($('frame'));
+
+
+/* product screen: play once when seen */
+(function(){const m=document.getElementById('mon');if(!m)return;
+ if(reduce||!('IntersectionObserver' in window)){document.body.classList.add('nomotion');return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){m.classList.add('play');io.disconnect()}}),{threshold:.35});io.observe(m)})();
+/* reveal on scroll */
+const els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}else document.body.classList.add('noanim');
+
+function runLoop(box){const period=+box.dataset.period;const els=[...box.querySelectorAll('[data-at]')];
+ function cycle(){els.forEach(e=>e.classList.remove('show'));els.forEach(e=>{setTimeout(()=>e.classList.add('show'),+e.dataset.at);if(e.dataset.end)setTimeout(()=>e.classList.remove('show'),+e.dataset.end)});setTimeout(cycle,period)}cycle()}
+if(!reduce&&'IntersectionObserver' in window){const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runLoop(e.target);lio.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.loop').forEach(b=>lio.observe(b))}
+
+(function(){const box=document.getElementById('flow');if(!box)return;const svg=document.getElementById('fsvg');
+ const chats=[...box.querySelectorAll('.pl')],orders=[...box.querySelectorAll('.ol')],logo=document.getElementById('logo');
+ let pin=[],pout=[],T=[];
+ function off(el){let x=0,y=0;while(el&&el!==box){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]}
+ function build(){svg.innerHTML='';pin=[];pout=[];const R=box.getBoundingClientRect();if(svg.getBoundingClientRect().width<5)return;
+  svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);const [lx,lyo]=off(logo);
+  const lx0=lx,lx1=lx+logo.offsetWidth,ly=lyo+logo.offsetHeight/2;
+  const mk=(d)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('pathLength','1');svg.appendChild(p);return p};
+  const mkO=(d)=>{const p=mk(d);p.setAttribute('data-k','o');return p};
+  chats.forEach(c=>{const [ox,oy]=off(c);const x=ox+c.offsetWidth,y=oy+c.offsetHeight/2;const m=(lx0-x)/2;pin.push(mk(`M${x},${y} C${x+m},${y} ${lx0-m},${ly} ${lx0-4},${ly}`))});
+  orders.forEach(o=>{const [ox,oy]=off(o);const x=ox,y=oy+o.offsetHeight/2;const m=(x-lx1)/2;pout.push(mkO(`M${lx1+4},${ly} C${lx1+m},${ly} ${x-m},${y} ${x},${y}`))});}
+ const seq=[0,3,4,1,2];const SC=[['AA','is it available?',3,'Air Max Dn · 43'],['KM','how much?',2,'Converse high · 42'],['EB','delivery to Kumasi?',5,'Nike Initiator · 41'],['YO','send price pls',4,'Prada · 44'],['AB','size 40?',1,'New Balance · 40'],['KJ','still there??',6,'Jordan 1 · 43'],['NA','can I pay with MoMo?',2,'Air Max 90 · 42'],['FD','do you have it in black?',3,'Converse low · 41'],['SA','I want 2 pairs',2,'Nike Dunk · 40 × 2'],['EO','price for size 45?',1,'Jordan 4 · 45'],['BQ','deliver to Takoradi?',4,'New Balance · 42'],['GT','is the red one in stock?',2,'Prada red · 43']];const cur=chats.map(()=>-1);let ordNo=1042;const filled=new Set();let k=0,timer=null;
+ const at=(ms,f)=>T.push(setTimeout(f,ms));
+ function retrig(e,cls){e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);e.classList.add('on')}
+ function redraw(p){if(!p)return;p.classList.add('nt');p.setAttribute('class','nt');void p.getBoundingClientRect();p.setAttribute('class','draw')}
+ function dim(p){p&&p.setAttribute('class','draw dim')}
+ function pick(i){let n;do{n=Math.floor(Math.random()*SC.length)}while(cur.includes(n));cur[i]=n;return SC[n]}
+ function run(i){const sc=pick(i);const c=chats[i];c.querySelector('.av').textContent=sc[0];c.querySelector('span').textContent=sc[1];c.querySelector('em').textContent=sc[2];retrig(c,'in');
+  at(550,()=>redraw(pin[i]));
+  at(1050,()=>{logo.classList.add('pulse');redraw(pout[i])});
+  at(1350,()=>logo.classList.remove('pulse'));
+  at(1600,()=>{const o=orders[i];o.querySelector('b').textContent='#'+(ordNo++);o.querySelector('span').textContent=sc[3];retrig(o,'in');filled.add(i)});
+  at(2400,()=>{dim(pin[i]);dim(pout[i])})}
+ const vis=[],fading=new Set();
+ function fade(i){fading.add(i);[chats[i],orders[i]].forEach(e=>e.classList.remove('in'));void chats[i].offsetWidth;chats[i].classList.add('off');orders[i].classList.add('off');[pin[i],pout[i]].forEach(p=>p&&p.classList.add('off'));
+  setTimeout(()=>{[chats[i],orders[i]].forEach(e=>e.classList.remove('on','in','off'));[pin[i],pout[i]].forEach(p=>p&&p.setAttribute('class',''));cur[i]=-1;filled.delete(i);fading.delete(i)},3000)}
+ function tick(){
+  const free=chats.map((_,i)=>i).filter(i=>!vis.includes(i)&&!fading.has(i));
+  if(free.length){const i=free[Math.floor(Math.random()*free.length)];vis.push(i);run(i);if(vis.length>=4){const old=vis.shift();setTimeout(()=>fade(old),1200)}}
+  timer=setTimeout(tick,2100+Math.random()*1900)}
+ function all(){chats.concat(orders).forEach(e=>e.classList.add('on'));pin.concat(pout).forEach(dim)}
+ let started=false;function start(){build();if(reduce){all();return}timer=setTimeout(tick,300)}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;start();io.disconnect()}}),{threshold:.25});io.observe(box);
+ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(started){build();filled.forEach(i=>{dim(pin[i]);dim(pout[i])})}},200)}).observe(box);
+})();
+/* Seller app links: point at the app that matches the host this page is served from (same logic as before). */
+(function () {
   var APP_URL = /^(www\.)?use-bowa\.com$/.test(location.hostname) ? 'https://app.use-bowa.com'
     : /^(localhost|127\.0\.0\.1)?$/.test(location.hostname) ? 'http://localhost:3001'
     : 'https://staging-app.use-bowa.com';
   document.querySelectorAll('[data-app-link]').forEach(function (a) { a.href = APP_URL + a.getAttribute('data-app-link'); });
-
-  // Theme. For now the page is always light and the toggle is hidden. To bring dark mode back: set
-  // THEME_TOGGLE to true, remove `hidden` from #themeBtn, remove data-theme="light" from <html>,
-  // and set <meta name="color-scheme"> back to "light dark". It then follows the system until the
-  // visitor picks one, and the pick is remembered.
-  (function () {
-    var THEME_TOGGLE = false;
-    var root = document.documentElement;
-    var btn = document.getElementById('themeBtn');
-    if (!THEME_TOGGLE) { root.setAttribute('data-theme', 'light'); return; }
-    try { var saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
-    function effective() { return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-    function label() { btn.setAttribute('aria-label', effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
-    label();
-    btn.addEventListener('click', function () {
-      var next = effective() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
-    });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
-  })();
-
-  // Hero: one event at a time rises through the ghost phone, and the moment under the headline changes with it.
-  (function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#stage .evt'));
-    var moments = Array.prototype.slice.call(document.querySelectorAll('#moments .moment'));
-    var n = cards.length;
-    if (!n) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var k = n - 1; // start on the last event ("Order paid") so a still page reads as the result
-    var compact = window.matchMedia('(max-width: 899px)');
-    function slot(off) {
-      var f = compact.matches ? 0.82 : 1; // tighter stack on small screens so no card is clipped by the phone edge
-      var s;
-      if (off === 0) s = [0, 1, 1];
-      else if (off === n - 1) s = [-112, 0.94, 0.6];
-      else if (off === 1) s = [112, 0.94, 0.6];
-      else if (off === 2) s = [208, 0.88, 0.28];
-      else s = [-208, 0.88, 0];
-      return [s[0] * f, s[1], s[2]];
-    }
-    if (compact.addEventListener) compact.addEventListener('change', function () { render(); });
-    function render() {
-      var cur = k % n;
-      cards.forEach(function (el, i) {
-        var off = (i - cur + n) % n;
-        var s = slot(off);
-        // The card that has just left the top jumps unseen to the bottom of the stack instead of sweeping across the phone.
-        var wrap = el._off === n - 2 && off === 2;
-        el._off = off;
-        if (wrap) {
-          // Reposition unseen (opacity 0, no transition), then let it fade in at the bottom.
-          el.style.transition = 'none';
-          el.style.opacity = 0;
-          el.style.transform = 'translateY(' + s[0] + 'px) scale(' + s[1] + ')';
-          void el.offsetHeight;
-          el.style.transition = '';
-        } else {
-          el.style.transform = 'translateY(' + s[0] + 'px) scale(' + s[1] + ')';
-        }
-        el.style.opacity = s[2];
-      });
-      var m = k % moments.length;
-      moments.forEach(function (el, i) {
-        // The line that just left slides up (like the cards); the rest wait below.
-        el.classList.toggle('out', i !== m && el.classList.contains('on'));
-        el.classList.toggle('on', i === m);
-      });
-    }
-    render();
-    if (reduce) return;
-    var timer = null;
-    function start() { if (!timer) timer = setInterval(function () { k += 1; render(); }, 2000); }
-    function stop() { clearInterval(timer); timer = null; }
-    // Pause when the tab is hidden or the hero has scrolled out of view.
-    var visible = true;
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) start(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible && !document.hidden) start(); else stop();
-      }).observe(document.querySelector('.hero'));
-    } else {
-      start();
-    }
-  })();
+})();
 </script>
 </body>
 </html>
