@@ -304,6 +304,12 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
 #pilot{border-top:0;margin-top:40px}#pilot.price{border-top:1px solid var(--line)}
 @container (max-width:1100px){.plgrid{grid-template-columns:repeat(2,1fr)}}
 @container (max-width:760px){.pphead{padding:48px 20px 0}.pphead h1{font-size:40px}.plans{padding:36px 20px 10px}.plgrid{grid-template-columns:1fr}}
+
+body{overflow-x:hidden}
+.frame{overflow:visible}
+.nav{position:sticky;top:0;z-index:30;width:100vw;margin-left:calc(50% - 50vw);padding-left:max(56px,calc(50vw - 664px));padding-right:max(56px,calc(50vw - 664px));background:rgba(251,251,252,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+footer.ft{width:100vw;margin-left:calc(50% - 50vw);padding-left:max(56px,calc(50vw - 664px));padding-right:max(56px,calc(50vw - 664px))}
+@container (max-width:760px){.nav{padding-left:20px;padding-right:20px}footer.ft{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
