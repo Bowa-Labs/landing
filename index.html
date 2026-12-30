@@ -304,6 +304,12 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
 #pilot{border-top:0;margin-top:40px}#pilot.price{border-top:1px solid var(--line)}
 @container (max-width:1100px){.plgrid{grid-template-columns:repeat(2,1fr)}}
 @container (max-width:760px){.pphead{padding:48px 20px 0}.pphead h1{font-size:40px}.plans{padding:36px 20px 10px}.plgrid{grid-template-columns:1fr}}
+
+body{overflow-x:hidden}
+.frame{overflow:visible}
+.nav{position:sticky;top:0;z-index:30;width:100vw;margin-left:calc(50% - 50vw);padding-left:max(56px,calc(50vw - 664px));padding-right:max(56px,calc(50vw - 664px));background:rgba(251,251,252,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+footer.ft{width:100vw;margin-left:calc(50% - 50vw);padding-left:max(56px,calc(50vw - 664px));padding-right:max(56px,calc(50vw - 664px))}
+@container (max-width:760px){.nav{padding-left:20px;padding-right:20px}footer.ft{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
@@ -403,7 +409,7 @@ h5{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 4px 8px}
     <p>Start your 30-day free trial and see your first orders come in.</p>
     <a class="btn white" href="#" data-app-link="/signup">Sign up →</a>
   </div>
-  <div class="fmean reveal"><b>Bowa</b><p>“Boa” means “to help” in Twi. Bowa is that help, for every seller busy selling.</p></div>
+  <div class="fmean reveal"><span></span><p>“Boa” means “to help” in Twi. Bowa is that help, for every seller busy selling.</p></div>
   <div class="bot"><span class="lchip"><img src="assets/bowa-wordmark-white.png" alt="Bowa"></span><div class="l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:bowa.support@gmail.com">Contact</a></div><div>© 2026 Bowa · Accra, Ghana</div></div>
 </footer>
 
@@ -456,15 +462,41 @@ function ghMap(){
   x.font="500 12px 'Geist Mono',monospace";
   for(const [n,lo,la] of CITIES){const px=(lo-lon0)*k,py=(lat1-la)*k;x.fillStyle='#fff';x.beginPath();x.arc(px,py,sp*.95,0,6.283);x.fill();x.strokeStyle=`rgb(${COB})`;x.lineWidth=2;x.stroke();x.fillStyle=`rgb(${COB})`;x.beginPath();x.arc(px,py,sp*.4,0,6.283);x.fill();x.fillStyle='#18181B';x.textAlign=lo<-1?'right':'left';x.fillText(n,px+(lo<-1?-sp*1.5:sp*1.5),py+4)}
 }
-/* rising clouds in footer */
+/* rising chat bubbles and paid-order pills in footer */
 let riseState;
 function rise(){
-  const c=$('rise');const {x,w,h}=fit(c);if(w<10)return;const R=rnd(21);const sp=w<700?12:15;const clouds=[];
-  const n=w<700?2:3;for(let i=0;i<n;i++)clouds.push({cx:(w<700?(.55+i*.3)*w:(.56+i*.17)*w)+(R()-.5)*w*.04,rw:w*(w<700?.22:.11),rh:h*.2,ph:R()*10,sp:.4+R()*.5});
-  riseState={x,w,h,sp,clouds};
-  function draw(t){const{x,w,h,sp,clouds}=riseState;x.clearRect(0,0,w,h);x.save();x.beginPath();x.rect(w*.45,0,w*.55,h*(w<700?.4:.58));x.clip();
-    for(const cl of clouds){const prog=reduce?.6:((t/1000*cl.sp*.05+cl.ph)%1);const cy=h*1.05-prog*h*1.1;
-      for(let gy=cy-cl.rh;gy<cy+cl.rh;gy+=sp)for(let gx=cl.cx-cl.rw;gx<cl.cx+cl.rw;gx+=sp){const dx=(gx-cl.cx)/cl.rw,dy=(gy-cy)/cl.rh;const v=1-Math.hypot(dx,dy);if(v>.05){const fade=Math.min(1,prog*4)*Math.min(1,(1-prog)*3);x.fillStyle=`rgba(255,255,255,${(.15+v*.6)*fade})`;x.beginPath();x.arc(gx,gy,.8+v*2.6,0,6.283);x.fill()}}}x.restore()}
+  const c=$('rise');const {x,w,h}=fit(c);if(w<10)return;const R=rnd(21);const ph=w<700;
+  const zone={x0:w*(ph?.06:.5),x1:w*.97,y0:0,y1:ph?76:h*.6};const zh=zone.y1-zone.y0;const SPAN=zh+220;
+  const cols=['rgba(255,255,255,.95)','rgba(255,255,255,.6)','rgba(230,236,254,.42)','rgba(130,162,255,.6)','rgba(14,48,185,.5)','rgba(255,255,255,.3)'];
+  const nb=ph?3:8,np=ph?2:5;const B=[];const sc=ph?.82:1;
+  const used=new Set();
+  function mk(pill){const bw=pill?112*sc:(ph?26:38)+R()*(ph?20:42);const bh=pill?28*sc:bw*(.56+R()*.14);
+    return{pill,bw,bh,side:R()<.5?-1:1,col:pill?(R()<.6?'p1':'p2'):cols[Math.floor(R()*cols.length)],sw:R()*6.283,sa:pill?0:2+R()*3,x:0,off:0,no:(()=>{let n;do{n=1040+Math.floor(R()*60)}while(used.has(n));used.add(n);return n})()}}
+  const items=[];for(let i=0;i<np;i++)items.push(mk(true));for(let i=0;i<nb;i++)items.push(mk(false));
+  items.sort((p,q)=>q.bw-p.bw);
+  const pad=16;
+  for(const it of items){let ok=false;for(let k=0;k<400&&!ok;k++){const px=zone.x0+R()*(zone.x1-zone.x0-it.bw-12);const po=R()*SPAN;ok=true;
+      for(const o of B){const dx=Math.abs((px+it.bw/2)-(o.x+o.bw/2));const dy0=Math.abs(po-o.off);const dy=Math.min(dy0,SPAN-dy0);
+        if(dx<(it.bw+o.bw)/2+pad+it.sa+o.sa&&dy<(it.bh+o.bh)/2+pad){ok=false;break}}
+      if(ok){it.x=px;it.off=po}}
+    if(ok)B.push(it)}
+  const SP=ph?17:21;
+  riseState={x,w,h,B,zone,zh};
+  function rrect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+  function bubble(x,X,Y,W,H,side){const r=Math.min(H*.5,W*.3),t=H*.3;x.save();x.translate(X+W/2,Y);x.scale(side,1);x.translate(-W/2,0);
+    x.beginPath();x.moveTo(r,0);x.lineTo(W-r,0);x.arcTo(W,0,W,r,r);x.lineTo(W,H-t*.9);
+    x.bezierCurveTo(W,H-t*.2,W+t*.25,H+t*.05,W+t*.62,H+t*.42);
+    x.bezierCurveTo(W+t*.05,H+t*.62,W-r*.45,H+t*.1,W-r*1.05,H);
+    x.lineTo(r,H);x.arcTo(0,H,0,H-r,r);x.lineTo(0,r);x.arcTo(0,0,r,0,r);x.closePath();x.fill();x.restore()}
+  function pill(x,X,Y,W,H,v,no,a){x.globalAlpha=a*(v==='p1'?1:.78);x.fillStyle='#fff';rrect(x,X,Y,W,H,7);x.fill();x.globalAlpha=a;
+    const fs=Math.round(H*.4);x.font=`500 ${fs}px "Geist Mono",monospace`;x.textBaseline='middle';x.textAlign='left';x.fillStyle='#18181B';x.fillText('#'+no,X+H*.42,Y+H/2+.5);
+    const cw=H*1.45,ch=H*.56,cx=X+W-cw-H*.28,cy=Y+(H-ch)/2;x.fillStyle='rgba(15,138,75,.16)';rrect(x,cx,cy,cw,ch,ch*.3);x.fill();
+    x.font=`600 ${Math.round(H*.3)}px "Geist Mono",monospace`;x.textAlign='center';x.fillStyle='#0f8a4b';x.fillText('PAID',cx+cw/2,cy+ch/2+.5)}
+  function draw(t){const{x,w,h,B,zone,zh}=riseState;x.clearRect(0,0,w,h);x.save();x.beginPath();x.rect(zone.x0-30,zone.y0,zone.x1-zone.x0+60,zh);x.clip();
+    for(const b of B){const pos=reduce?b.off:((t/1000*SP+b.off)%SPAN);const y=zone.y1+110-pos;const fade=Math.min(1,Math.max(0,(zone.y1-(y-b.bh))/70))*Math.min(1,Math.max(0,(y-zone.y0)/70));
+      const X=b.x+Math.sin(t/1800+b.sw)*b.sa;
+      if(b.pill)pill(x,X,y-b.bh,b.bw,b.bh,b.col,b.no,fade);else{x.globalAlpha=fade;x.fillStyle=b.col;bubble(x,X,y-b.bh,b.bw,b.bh,b.side)}}
+    x.restore()}
   rise.draw=draw;draw(0);
 }
 function build(){heroCloud();rise()}
